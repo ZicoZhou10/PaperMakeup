@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Template: Academic Crisp Macro+Micro Zoom</title>
+  <style>
+    :root {
+      /* Standardized Web-Embedding Diagram Tokens — Academic Crisp (polarity: light) */
+      --diag-bg: #FFFFFF;
+      --diag-surface: #FAF9F5;
+      --diag-ink: #1C1C1E;
+      --diag-ink-sub: #475569;
+      --diag-ink-muted: #6E6E73;
+      --diag-border: #C8C8CC;
+      --diag-border-dash: #7F7F7F;
+      --diag-accent-mint: #4A8548;     --diag-accent-mint-soft: #D6EED3;
+      --diag-accent-blue: #3A6FB2;     --diag-accent-blue-soft: #CBE0F7;
+      --diag-accent-coral: #B95D54;    --diag-accent-coral-soft: #F7D5CF;
+      --diag-accent-butter: #AD8624;   --diag-accent-butter-soft: #FDF3C5;
+      --diag-accent-violet: #6654C2;   --diag-accent-violet-soft: #E6E1FB;
+      --diag-accent-bus: #824B50;
+      --diag-font-sans: "Helvetica Neue", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --diag-font-display: "SF Pro Display", "Helvetica Neue", "DIN Next LT Pro", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", sans-serif;
+      --diag-font-mono: "Cascadia Code", "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", monospace;
+      --diag-font-math: "Cambria Math", "STIX Two Math", "Cambria", math, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--diag-bg); font-family: var(--diag-font-sans); color: var(--diag-ink); }
+    .artboard { width: 1120px; background: var(--diag-bg); padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .fig-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #E5E5EA; padding-bottom: 8px; gap: 16px; }
+    .fig-title { font-family: var(--diag-font-display); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .fig-tag { font-family: var(--diag-font-mono); font-size: 10.5px; color: var(--diag-ink-muted); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+    .node-label { font-family: var(--diag-font-sans); font-size: 12.5px; font-weight: 600; fill: var(--diag-ink); }
+    .node-sub { font-family: var(--diag-font-sans); font-size: 10.5px; fill: var(--diag-ink-sub); }
+    .mono-sm { font-family: var(--diag-font-mono); font-size: 10px; fill: var(--diag-ink-muted); }
+    .fig-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #E5E5EA; font-size: 11.5px; color: var(--diag-ink-sub); }
+    .math-pill { background: var(--diag-surface); border: 1px solid #E5E5EA; border-radius: 6px; padding: 4px 12px; font-family: var(--diag-font-math); font-size: 13.5px; color: var(--diag-ink); }
+  </style>
+</head>
+<body>
+  <div class="artboard" data-diagram-root data-theme="academic-crisp" data-theme-polarity="light">
+    <div class="fig-header">
+      <div class="fig-title">Macro Backbone + Dotted Trapezoid Micro-Zoom</div>
+      <div class="fig-tag">ACADEMIC CRISP · TEMPLATE</div>
+    </div>
+
+    <svg viewBox="0 0 1064 380" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0,1 L7.5,4 L0,7 z" fill="#404040" />
+        </marker>
+        <marker id="arr-bus" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7.5" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M0,1 L7.5,4 L0,7 z" fill="#824B50" />
+        </marker>
+      </defs>
+
+      <!-- Left: Macro Vertical Stack -->
+      <rect x="16" y="16" width="276" height="348" rx="12" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="0.95" />
+      <text x="32" y="38" class="mono-sm" style="font-weight:600; letter-spacing:0.06em;">(a) MACRO LAYER STACK</text>
+
+      <!-- Nested dotted repeat envelope -->
+      <rect x="44" y="64" width="192" height="224" rx="10" fill="none" stroke="var(--diag-border-dash)" stroke-width="1" stroke-dasharray="3 3" />
+      <text x="246" y="180" class="node-label" style="fill:#52525B;">×N</text>
+
+      <!-- Backbone blocks -->
+      <rect x="64" y="84" width="152" height="36" rx="7" fill="var(--diag-accent-mint-soft)" stroke="var(--diag-accent-mint)" stroke-width="1" />
+      <text x="140" y="106" text-anchor="middle" class="node-label">Feed-Forward / MoE</text>
+
+      <rect x="64" y="148" width="152" height="36" rx="7" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1.2" />
+      <text x="140" y="170" text-anchor="middle" class="node-label">Hybrid Attention</text>
+
+      <rect x="64" y="212" width="152" height="36" rx="7" fill="#F3F3F4" stroke="var(--diag-border)" stroke-width="0.95" />
+      <text x="140" y="234" text-anchor="middle" class="node-label">RMSNorm</text>
+
+      <rect x="64" y="308" width="152" height="34" rx="7" fill="#FFFFFF" stroke="var(--diag-border)" stroke-width="0.95" />
+      <text x="140" y="329" text-anchor="middle" class="node-sub">Input Hidden State h</text>
+
+      <!-- Spine arrows -->
+      <line x1="140" y1="308" x2="140" y2="250" stroke="#404040" stroke-width="1.5" marker-end="url(#arr-ink)" />
+      <line x1="140" y1="212" x2="140" y2="186" stroke="#404040" stroke-width="1.5" marker-end="url(#arr-ink)" />
+      <line x1="140" y1="148" x2="140" y2="122" stroke="#404040" stroke-width="1.5" marker-end="url(#arr-ink)" />
+
+      <!-- Dotted Trapezoid Zoom Cone (placed BEFORE burgundy bus so zoom cone sits cleanly behind bus!) -->
+      <polygon points="216,148 372,16 372,364 216,184" fill="#3A6FB2" fill-opacity="0.045" />
+      <line x1="216" y1="148" x2="372" y2="16" stroke="#6E6E73" stroke-width="1.1" stroke-dasharray="3 3" />
+      <line x1="216" y1="184" x2="372" y2="364" stroke="#6E6E73" stroke-width="1.1" stroke-dasharray="3 3" />
+
+      <!-- White-halo crossing cross-layer bus -->
+      <path d="M 216,325 L 268,325 Q 276,325 276,317 L 276,102 Q 276,94 268,94 L 222,94" fill="none" stroke="var(--diag-surface)" stroke-width="4.6" />
+      <path d="M 216,325 L 268,325 Q 276,325 276,317 L 276,102 Q 276,94 268,94 L 222,94" fill="none" stroke="var(--diag-accent-bus)" stroke-width="1.4" marker-end="url(#arr-bus)" />
+
+      <!-- Right: Zoomed Micro Canvas -->
+      <rect x="372" y="16" width="676" height="348" rx="12" fill="#FFFFFF" stroke="var(--diag-accent-blue)" stroke-width="1.1" stroke-dasharray="5 3" />
+      <text x="392" y="40" class="mono-sm" style="fill:var(--diag-accent-blue); font-weight:600; letter-spacing:0.06em;">(b) MICRO-OPERATOR ZOOM CANVAS</text>
+
+      <!-- Placeholder Subsystem Cards -->
+      <rect x="412" y="76" width="248" height="244" rx="10" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="0.9" />
+      <text x="536" y="104" text-anchor="middle" class="node-label">Sparse Indexer / Selector</text>
+      <text x="536" y="124" text-anchor="middle" class="node-sub">Replace with token bars &amp; score grid</text>
+
+      <rect x="740" y="76" width="268" height="244" rx="10" fill="var(--diag-accent-butter-soft)" fill-opacity="0.45" stroke="var(--diag-accent-butter)" stroke-width="0.9" />
+      <text x="874" y="104" text-anchor="middle" class="node-label">Kernel Computation Core</text>
+      <text x="874" y="124" text-anchor="middle" class="node-sub">Replace with Q/K/V flow &amp; output head</text>
+
+      <path d="M 660,198 L 734,198" fill="none" stroke="#404040" stroke-width="1.5" marker-end="url(#arr-ink)" />
+    </svg>
+
+    <div class="fig-footer">
+      <div>Replace placeholders with domain micro-primitives from <code>references/svg_primitives.md</code>.</div>
+      <div class="math-pill">
+        <math xmlns="http://www.w3.org/1998/Math/MathML" style="font-family:'Cambria Math', math;">
+          <mrow>
+            <mi>O</mi><mo>=</mo><mi mathvariant="normal">Attn</mi>
+            <mo stretchy="false">(</mo><mi>Q</mi><mo>,</mo><mspace width="0.12em"/><msub><mi>K</mi><mi>&#x1D4AE;</mi></msub><mo>,</mo><mspace width="0.12em"/><msub><mi>V</mi><mi>&#x1D4AE;</mi></msub><mo stretchy="false">)</mo>
+          </mrow>
+        </math>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

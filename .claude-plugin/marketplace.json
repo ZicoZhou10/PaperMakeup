@@ -1,0 +1,23 @@
+{
+  "name": "paper-makeup",
+  "owner": {
+    "name": "PaperMakeup Contributors"
+  },
+  "metadata": {
+    "description": "Agent-native dual-skill suite for frontier-lab AI project pages (top-tier-project-page) and deterministic HTML/SVG/MathML research figures (top-tier-diagram v2).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "paper-makeup",
+      "description": "Post-Nerfies AI project pages + complexity-tiered deterministic SVG/MathML architecture diagrams locked 1:1 by 54 --diag-* tokens with zero-dependency Chrome CDP QA gates.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "source": "./",
+      "skills": [
+        "./skills/top-tier-project-page",
+        "./skills/top-tier-diagram"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Template: Warm Editorial Parchment Pipeline</title>
+  <style>
+    :root {
+      /* Standardized Web-Embedding Diagram Tokens — Warm Editorial Parchment (polarity: light) */
+      --diag-mat: #E8E6DC;
+      --diag-bg: #FAFAF8;
+      --diag-surface: #F0EFEA;
+      --diag-surface-hi: #FFFFFF;
+      --diag-ink: #141413;
+      --diag-ink-body: #3A3935;
+      --diag-ink-muted: #73726C;
+      --diag-border: #C2C0B6;
+      --diag-border-soft: #DCDAD0;
+      --diag-accent-blue: #2A78D6;       --diag-accent-blue-soft: #E8F1FC;
+      --diag-accent-violet: #6250D6;     --diag-accent-violet-soft: #EEEBFC;
+      --diag-accent-terracotta: #D97757; --diag-accent-terracotta-soft: #FBECE6;
+      --diag-accent-green: #138E65;
+      --diag-accent-crimson: #B93535;
+      --diag-font-sans: "Helvetica Neue", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --diag-font-display: "SF Pro Display", "Helvetica Neue", "DIN Next LT Pro", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", sans-serif;
+      --diag-font-mono: "Cascadia Code", "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--diag-mat); font-family: var(--diag-font-sans); color: var(--diag-ink); }
+    .outer-mat { width: 1120px; background: var(--diag-mat); padding: 24px; }
+    .artboard { background: var(--diag-bg); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .stage-title { font-family: var(--diag-font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--diag-ink); }
+    .stage-sub { font-size: 12.5px; color: var(--diag-ink-muted); margin-top: 3px; }
+    .concrete-box {
+      border: 1.2px dashed var(--diag-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      background: #F6F5F0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .concrete-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--diag-ink-body); }
+    .code-strip {
+      background: var(--diag-surface-hi);
+      border: 1px solid var(--diag-border-soft);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--diag-font-mono);
+      font-size: 11.5px;
+      color: var(--diag-ink-body);
+    }
+    .telemetry-row { display: flex; gap: 18px; align-items: stretch; }
+    .telemetry-bar {
+      flex: 1;
+      background: var(--diag-surface);
+      border: 1px solid var(--diag-border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .metric-cell { border-right: 1px solid var(--diag-border-soft); padding-right: 12px; }
+    .metric-cell:last-child { border-right: none; padding-right: 0; }
+    .metric-k { font-size: 11px; color: var(--diag-ink-muted); }
+    .metric-v { font-size: 13px; font-weight: 700; color: var(--diag-ink); margin-top: 3px; }
+    .agent-card {
+      width: 240px;
+      background: var(--diag-accent-violet-soft);
+      border: 1.3px solid var(--diag-accent-violet);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .agent-title { font-size: 13.5px; font-weight: 700; color: #392B9E; }
+    .agent-sub { font-size: 11.5px; color: #5446B8; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div class="outer-mat" data-diagram-root data-theme="editorial-parchment" data-theme-polarity="light">
+    <div class="artboard">
+      <div>
+        <div class="stage-title">Warm Editorial Verification Pipeline</div>
+        <div class="stage-sub">Anthropic-inspired parchment framing pairing dual execution lanes with concrete micro-evidence.</div>
+      </div>
+
+      <svg viewBox="0 0 1008 156" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="chev-gray" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M1,1 L6.5,4 L1,7" fill="none" stroke="#73726C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </marker>
+        </defs>
+        <text x="0" y="34" font-size="13" font-weight="600" fill="#141413">Baseline</text>
+        <rect x="96" y="10" width="176" height="40" rx="9" fill="#F0EFEA" stroke="#A3A199" stroke-width="1.1" />
+        <text x="184" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 1: Parse</text>
+        <line x1="276" y1="30" x2="314" y2="30" stroke="#73726C" stroke-width="1.4" marker-end="url(#chev-gray)" />
+        <rect x="320" y="10" width="176" height="40" rx="9" fill="#F0EFEA" stroke="#A3A199" stroke-width="1.1" />
+        <text x="408" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 2: Execute</text>
+        <line x1="500" y1="30" x2="538" y2="30" stroke="#73726C" stroke-width="1.4" marker-end="url(#chev-gray)" />
+        <rect x="544" y="10" width="176" height="40" rx="9" fill="#F0EFEA" stroke="#A3A199" stroke-width="1.1" />
+        <text x="632" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 3: Verify</text>
+        <line x1="724" y1="30" x2="762" y2="30" stroke="#73726C" stroke-width="1.4" marker-end="url(#chev-gray)" />
+        <rect x="768" y="10" width="176" height="40" rx="9" fill="#F0EFEA" stroke="#A3A199" stroke-width="1.1" />
+        <text x="856" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 4: Commit</text>
+
+        <text x="0" y="124" font-size="13" font-weight="600" fill="#141413">Candidate</text>
+        <rect x="96" y="100" width="176" height="40" rx="9" fill="#E8F1FC" stroke="#2A78D6" stroke-width="1.2" />
+        <text x="184" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 1: Parse</text>
+        <line x1="276" y1="120" x2="314" y2="120" stroke="#73726C" stroke-width="1.4" marker-end="url(#chev-gray)" />
+        <rect x="320" y="100" width="176" height="40" rx="9" fill="#E8F1FC" stroke="#2A78D6" stroke-width="1.2" />
+        <text x="408" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 2: Execute</text>
+        <line x1="500" y1="120" x2="538" y2="120" stroke="#73726C" stroke-width="1.4" marker-end="url(#chev-gray)" />
+        <rect x="544" y="100" width="176" height="40" rx="9" fill="#E8F1FC" stroke="#2A78D6" stroke-width="1.2" />
+        <text x="632" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 3: Verify</text>
+        <line x1="724" y1="120" x2="762" y2="120" stroke="#73726C" stroke-width="1.4" marker-end="url(#chev-gray)" />
+        <rect x="768" y="100" width="176" height="40" rx="9" fill="#E8F1FC" stroke="#2A78D6" stroke-width="1.2" />
+        <text x="856" y="124" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">Stage 4: Commit</text>
+
+        <line x1="184" y1="50" x2="184" y2="100" stroke="#A3A199" stroke-width="1.2" />
+        <circle cx="184" cy="75" r="6" fill="#138E65" />
+        <text x="198" y="79" font-size="11.5" font-weight="600" fill="#141413">Match</text>
+
+        <line x1="408" y1="50" x2="408" y2="100" stroke="#B93535" stroke-width="1.35" />
+        <circle cx="408" cy="75" r="6" fill="#B93535" />
+        <text x="422" y="79" font-size="11.5" font-weight="700" fill="#B93535">First Divergence</text>
+      </svg>
+
+      <div class="concrete-box">
+        <div class="concrete-header">
+          <span>Concrete Micro-Evidence Anchor</span>
+          <span style="color:var(--diag-ink-muted); font-weight:400;">Replace with real diff / test output / prompt snippet</span>
+        </div>
+        <div class="code-strip">{"status": "diverged", "location": "line 42", "expected": "deterministic_key_order"}</div>
+      </div>
+
+      <div class="telemetry-row">
+        <div class="telemetry-bar">
+          <div class="metric-cell"><div class="metric-k">Stage</div><div class="metric-v">Execute</div></div>
+          <div class="metric-cell"><div class="metric-k">Diff Site</div><div class="metric-v" style="color:var(--diag-accent-crimson);">Line 42</div></div>
+          <div class="metric-cell"><div class="metric-k">Tests Passing</div><div class="metric-v">18 / 19</div></div>
+          <div class="metric-cell"><div class="metric-k">Trust Scope</div><div class="metric-v">Sandbox Only</div></div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-title">Spotlight Agent Node</div>
+          <div class="agent-sub">Single violet accent focus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

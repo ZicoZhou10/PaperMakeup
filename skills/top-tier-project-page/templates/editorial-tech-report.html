@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en" data-theme="editorial-parchment" data-default-theme="editorial-parchment" data-alt-theme="obsidian-systems-dark" data-theme-polarity="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calibrated Sub-4-Bit Blockwise Training — Editorial Technical Report Template</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FAF9F5' stroke='%23DCDAD0'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C05635'/%3E%3C/svg%3E" />
+  <meta name="description" content="Archetype A1 starter template: Warm Editorial Parchment technical report with interactive hero canvas, sticky left TOC, breakout --diag-* SVG figure, and sortable benchmarks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Calibrated Sub-4-Bit Blockwise Training for Long-Horizon Reasoning" />
+  <meta property="og:description" content="Isolating transient activation outliers in 16-element micro-blocks recovers full BF16 reasoning accuracy while cutting activation traffic by 61%." />
+  <meta property="og:image" content="./og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calibrated Sub-4-Bit Blockwise Training for Long-Horizon Reasoning" />
+  <meta name="twitter:description" content="Editorial technical report starter template built with PaperMakeup." />
+  <meta name="twitter:image" content="./og-card.png" />
+  <link rel="stylesheet" href="../assets/project-page-core.css" />
+  <style>
+    /* Archetype A1 Editorial Refinements (Anthropic / Thinking Machines / Reflection aesthetic) */
+    body {
+      font-family: var(--font-body-serif);
+    }
+    .site-topbar,
+    .side-toc,
+    .action-bar,
+    .kpi-grid,
+    .bench-panel,
+    .hero-canvas-toolbar,
+    .trace-drawer summary,
+    .site-footer {
+      font-family: var(--font-sans);
+    }
+
+    .editorial-hero {
+      max-width: var(--wide-max);
+      margin-inline: auto;
+      padding: clamp(28px, 4vw, 52px) clamp(16px, 3vw, 36px) 12px;
+    }
+
+    .editorial-hero-head {
+      max-width: 780px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .editorial-hero-head .eyebrow {
+      justify-content: center;
+    }
+
+    .editorial-hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.05rem, 3.3vw, 3.15rem);
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      margin-top: 0.75rem;
+    }
+
+    .editorial-lead {
+      max-width: 640px;
+      margin: 0.9rem auto 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-lead);
+      line-height: 1.5;
+      color: var(--page-ink-muted);
+    }
+
+    .editorial-hero .action-bar {
+      justify-content: center;
+      margin-top: 1.15rem;
+    }
+
+    /* Interactive Hero Canvas Frame (Warm Parchment Matting) */
+    .hero-canvas-mat {
+      margin-top: clamp(22px, 2.8vw, 34px);
+      background: var(--page-mat);
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(10px, 1.5vw, 18px);
+    }
+
+    .hero-canvas-card {
+      background: var(--diag-bg);
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hero-canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.1rem;
+      border-bottom: 1px solid var(--page-border);
+      background: var(--page-surface);
+    }
+
+    .hero-canvas-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--page-ink);
+    }
+
+    .hero-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(240px, 34vh, 330px);
+    }
+
+    .hero-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-canvas-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      padding: 0.72rem 1.1rem;
+      border-top: 1px solid var(--page-border);
+      background: var(--page-surface);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-metric-k {
+      color: var(--page-ink-muted);
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-metric-v {
+      color: var(--page-ink);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero-canvas-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .editorial-rule {
+      border: none;
+      border-top: 1px solid var(--page-border);
+      margin: 2.5rem 0;
+    }
+
+    .editorial-list {
+      padding-left: 1.25rem;
+      margin: 0 0 1.25rem;
+    }
+
+    .editorial-list li {
+      margin-bottom: 0.55rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Minimal Sticky Topbar (56px, <= 6 links) -->
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>RESEARCH REPORT // A1</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <a href="#summary" class="hide-mobile">Summary</a>
+        <a href="#mechanism">Mechanism</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#limitations" class="hide-mobile">Limitations</a>
+        <a href="#citation">Cite</a>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle dark theme">☾ Obsidian</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero (Skeleton II: Book Editorial Header + Live Quantization Field Canvas Above the Fold) -->
+  <section id="top" class="editorial-hero" aria-label="Report introduction">
+    <div class="editorial-hero-head">
+      <div class="eyebrow">
+        <span>MILESTONE REPORT</span>
+        <span aria-hidden="true">·</span>
+        <span>DECEMBER 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>TEMPLATE PLACEHOLDER DATA</span>
+      </div>
+      <h1>Calibrated Sub-4-Bit Blockwise Training for Long-Horizon Reasoning</h1>
+      <p class="editorial-lead">
+        Isolating transient activation outliers in 16-element micro-blocks recovers full BF16 reasoning accuracy while cutting activation traffic by 61%.
+      </p>
+      <p class="authors-line">
+        <strong>Systems &amp; Post-Training Group</strong> · Example Milestone Showcase (replace with author roster &amp; affiliations)
+      </p>
+      <div class="action-bar">
+        <a class="action-btn action-btn--primary" href="#mechanism">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2.5h7l3 3V13.5H3z"/><path d="M10 2.5v3h3"/></svg>
+          <span>Read Report</span>
+        </a>
+        <a class="action-btn" href="#benchmarks">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7M8 11V4.5M11.5 11V6"/></svg>
+          <span>Benchmarks</span>
+        </a>
+        <a class="action-btn" href="#citation">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg>
+          <span>BibTeX &amp; CLI</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive First-3-Seconds Visual Anchor (Renders immediately on load, opacity: 1) -->
+    <div class="hero-canvas-mat">
+      <div class="hero-canvas-card">
+        <div class="hero-canvas-toolbar">
+          <span class="hero-canvas-title">LIVE ACTIVATION QUANTIZATION FIELD · LAYER 28 RESIDUAL STREAM</span>
+          <div class="segmented-control" role="tablist" aria-label="Select quantization mode">
+            <button type="button" role="tab" aria-selected="false" data-qmode="bf16">BF16 Ref</button>
+            <button type="button" role="tab" aria-selected="true" data-qmode="nvfp4">Block-16 NVFP4 (Ours)</button>
+            <button type="button" role="tab" aria-selected="false" data-qmode="int4">Naive INT4</button>
+          </div>
+        </div>
+        <div class="hero-canvas-wrap">
+          <canvas id="quant-field-canvas" aria-label="Interactive comparison of activation wave reconstruction under BF16, Block-16 NVFP4, and Naive INT4"></canvas>
+        </div>
+        <div class="hero-canvas-metrics" aria-live="polite">
+          <div><span class="hero-metric-k">Signal SNR</span><span class="hero-metric-v" id="q-snr">38.6 dB</span></div>
+          <div><span class="hero-metric-k">Effective Bits</span><span class="hero-metric-v" id="q-bits">4.12 b/el</span></div>
+          <div><span class="hero-metric-k">Outlier Clamp</span><span class="hero-metric-v" id="q-clamp">0.28%</span></div>
+          <div><span class="hero-metric-k">Step Speedup</span><span class="hero-metric-v" id="q-speed">2.84×</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Document Layout: Sticky Left TOC (208px) + Narrow Prose (700px) / Wide Breakouts (1120px) -->
+  <div class="doc-layout">
+    <aside class="side-toc" data-toc aria-label="Table of contents">
+      <div class="side-toc-title">On this page</div>
+      <ul>
+        <li><a href="#summary">1. Executive Summary</a></li>
+        <li><a href="#mechanism">2. Block-16 Outlier Routing</a></li>
+        <li><a href="#benchmarks">3. Reasoning &amp; Speedup Eval</a></li>
+        <li><a href="#ablations">4. Diagnostics &amp; Traces</a></li>
+        <li><a href="#limitations">5. Honest Limitations</a></li>
+        <li><a href="#citation">6. Citation &amp; Reproduction</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <!-- Compact Mobile Jump Bar (visible < 1120px) -->
+      <details class="mobile-toc">
+        <summary><span>Jump to section</span><span>▾</span></summary>
+        <div class="mobile-toc-links">
+          <a href="#summary">Summary</a>
+          <a href="#mechanism">Mechanism</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#ablations">Diagnostics</a>
+          <a href="#limitations">Limitations</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </details>
+
+      <!-- Section 1: TL;DR + Key Findings -->
+      <section id="summary" class="prose-col">
+        <h2 style="margin-top:0;">Sub-4-bit blockwise scaling eliminates the reasoning cliff at 128k context</h2>
+        <div class="tldr-card">
+          <div class="tldr-label">TL;DR · Template Milestone Findings</div>
+          <p>
+            Standard per-tensor 4-bit training collapses on long chain-of-thought rollouts because rare high-magnitude channel spikes saturate shared scaling factors. By partitioning activations into 16-element micro-blocks with asynchronous FP8 outlier bypass, we sustain <strong>2.84× higher training throughput</strong> while staying within <strong>0.08 points</strong> of full BF16 across held-out reasoning benchmarks.
+          </p>
+        </div>
+        <p>
+          Low-precision training is increasingly bounded not by matrix multiply peak FLOPs, but by numerical stability across multi-thousand-token reasoning rollouts. When an attention head emits an isolated outlier channel during backward pass accumulation, coarse per-row scaling pushes 99% of surrounding weights into zero bins, eroding gradient fidelity precisely when credit assignment matters most.
+        </p>
+        <p>
+          In this technical note, we document a minimal hardware-aligned blockwise quantizer and verify its behavior across both dense and Mixture-of-Experts checkpoints. Every diagram and metric table below uses realistic placeholder values formatted to demonstrate the <code>editorial-parchment</code> design system and sibling <code>top-tier-diagram</code> integration contract.
+        </p>
+      </section>
+
+      <div class="kpi-grid breakout-wide" aria-label="Headline milestone metrics">
+        <div class="kpi-card">
+          <div class="kpi-value">2.84×</div>
+          <div class="kpi-label">Step Throughput</div>
+          <div class="kpi-note">Sustained vs. BF16 baseline on 8×H200</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">−0.08 pt</div>
+          <div class="kpi-label">Mean Eval Delta</div>
+          <div class="kpi-note">Within 95% CI across 5 reasoning suites</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">−61.4%</div>
+          <div class="kpi-label">Activation Memory</div>
+          <div class="kpi-note">Enables 128k rollouts without extra TP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0.28%</div>
+          <div class="kpi-label">FP8 Bypass Rate</div>
+          <div class="kpi-note">Sparse outlier lanes kept at E4M3</div>
+        </div>
+      </div>
+
+      <!-- Section 2: Mechanism + Contract-Compliant Embedded --diag-* SVG Diagram -->
+      <section id="mechanism" class="prose-col">
+        <h2>Block-16 micro-scaling isolates outlier spikes without FP16 fallback</h2>
+        <p>
+          Rather than falling back to BF16 for entire linear layers whenever kurtosis exceeds a fixed threshold, our kernel decomposes every activation tile along the reduction dimension into contiguous groups of 16 elements. Each group shares a single E4M3 exponent scale stored in on-chip SRAM, while the top 0.3% outlier coordinates are routed through a narrow parallel FP8 bypass lane and summed back during epilogue accumulation.
+        </p>
+      </section>
+
+      <!-- Contract-Compliant Diagram Stage: host owns Figure 1 caption, SVG uses locked editorial-parchment --diag-* tokens -->
+      <figure class="figure-stage breakout-wide" data-figure="1">
+        <div class="figure-viewport" data-wide-diagram="true">
+          <button type="button" class="figure-zoom-btn" data-figure-zoom aria-label="Expand Figure 1 full screen">Expand ⤢</button>
+          <div class="figure-artboard">
+            <svg viewBox="0 0 1040 292" width="1040" height="292" data-diagram-root data-theme="editorial-parchment" data-theme-polarity="light" role="img" aria-label="Dual-path Block-16 NVFP4 quantization and sparse FP8 outlier bypass architecture" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="ed-chev-muted" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-ink-muted)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="ed-chev-blue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-accent-blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="ed-chev-terra" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+                  <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-accent-terracotta)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="1040" height="292" fill="var(--diag-bg)" data-diag-backdrop />
+
+              <!-- Panel Header inside diagram (panel-level only, NO outer "Figure 1:" caption!) -->
+              <text x="20" y="28" font-family="var(--diag-font-display)" font-size="14.5" font-weight="700" fill="var(--diag-ink)">(a) Forward Activation Split &amp; Block-16 Scaling</text>
+              <text x="684" y="28" font-family="var(--diag-font-display)" font-size="14.5" font-weight="700" fill="var(--diag-ink)">(b) Fused Epilogue Accumulation</text>
+
+              <!-- Input Token Tile with Concrete Micro-Anchor (RoPE/Outlier Token Bars) -->
+              <rect x="20" y="54" width="176" height="170" rx="10" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="0.95" />
+              <text x="108" y="78" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12.5" font-weight="600" fill="var(--diag-ink)">Hidden Tile H</text>
+              <text x="108" y="95" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">[B×T, D] · BF16</text>
+              <!-- Concrete micro activation spectrum bars (outlier spike highlighted in terracotta) -->
+              <g transform="translate(38, 114)">
+                <rect x="0" y="0" width="140" height="72" rx="6" fill="var(--diag-surface-hi)" stroke="var(--diag-border-soft)" stroke-width="0.9" />
+                <rect x="12" y="42" width="10" height="22" rx="1.5" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="0.8" />
+                <rect x="28" y="34" width="10" height="30" rx="1.5" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="0.8" />
+                <rect x="44" y="46" width="10" height="18" rx="1.5" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="0.8" />
+                <rect x="60" y="10" width="10" height="54" rx="1.5" fill="var(--diag-accent-terracotta)" />
+                <rect x="76" y="38" width="10" height="26" rx="1.5" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="0.8" />
+                <rect x="92" y="44" width="10" height="20" rx="1.5" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="0.8" />
+                <rect x="108" y="36" width="10" height="28" rx="1.5" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="0.8" />
+                <text x="65" y="86" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="9.5" fill="var(--diag-accent-terracotta)">outlier &gt; 6σ</text>
+              </g>
+
+              <!-- Fork T-dot at x=232 -->
+              <line x1="196" y1="138" x2="232" y2="138" stroke="var(--diag-ink-muted)" stroke-width="1.55" />
+              <circle cx="232" cy="138" r="2.8" fill="var(--diag-ink)" />
+
+              <!-- Upper Path: Main 99.7% Block-16 NVFP4 Dense Path -->
+              <path d="M 232,138 L 232,96 Q 232,86 242,86 L 278,86" fill="none" stroke="var(--diag-accent-blue)" stroke-width="1.65" marker-end="url(#ed-chev-blue)" />
+              <rect x="284" y="54" width="176" height="66" rx="10" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1.05" />
+              <text x="372" y="81" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12.5" font-weight="600" fill="var(--diag-ink)">Block-16 Scale Quant</text>
+              <text x="372" y="100" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-body)">E2M1 + E4M3 group scale</text>
+
+              <line x1="460" y1="86" x2="498" y2="86" stroke="var(--diag-accent-blue)" stroke-width="1.65" marker-end="url(#ed-chev-blue)" />
+              <rect x="504" y="54" width="166" height="66" rx="10" fill="var(--diag-surface-hi)" stroke="var(--diag-border)" stroke-width="1" />
+              <text x="587" y="81" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12.5" font-weight="600" fill="var(--diag-ink)">NVFP4 Tensor Core</text>
+              <text x="587" y="100" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">99.7% FLOPs · 2.84×</text>
+
+              <!-- Lower Path: Sparse 0.3% FP8 Outlier Bypass (Dashed Redundant Encoding) -->
+              <path d="M 232,138 L 232,182 Q 232,192 242,192 L 278,192" fill="none" stroke="var(--diag-accent-terracotta)" stroke-width="1.65" stroke-dasharray="6 4" marker-end="url(#ed-chev-terra)" />
+              <rect x="284" y="160" width="176" height="64" rx="10" fill="var(--diag-accent-terracotta-soft)" stroke="var(--diag-accent-terracotta)" stroke-width="1.05" />
+              <text x="372" y="186" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12.5" font-weight="600" fill="var(--diag-ink)">Top-k Outlier Gate</text>
+              <text x="372" y="205" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-body)">|hᵢ| &gt; τ · 0.28% lanes</text>
+
+              <line x1="460" y1="192" x2="498" y2="192" stroke="var(--diag-accent-terracotta)" stroke-width="1.65" stroke-dasharray="6 4" marker-end="url(#ed-chev-terra)" />
+              <rect x="504" y="160" width="166" height="64" rx="10" fill="var(--diag-surface-hi)" stroke="var(--diag-border)" stroke-width="1" />
+              <text x="587" y="186" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12.5" font-weight="600" fill="var(--diag-ink)">Sparse FP8 Bypass</text>
+              <text x="587" y="205" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">E4M3 async stream</text>
+
+              <!-- Convergence into Sum Operator Circle & Fused Epilogue -->
+              <path d="M 670,86 L 706,86 Q 716,86 716,96 L 716,120" fill="none" stroke="var(--diag-accent-blue)" stroke-width="1.65" marker-end="url(#ed-chev-blue)" />
+              <path d="M 670,192 L 706,192 Q 716,192 716,182 L 716,158" fill="none" stroke="var(--diag-accent-terracotta)" stroke-width="1.65" stroke-dasharray="6 4" marker-end="url(#ed-chev-terra)" />
+
+              <g transform="translate(716, 139)">
+                <circle r="13" fill="var(--diag-surface-hi)" stroke="var(--diag-ink)" stroke-width="1.2" />
+                <path d="M -5,0 L 5,0 M 0,-5 L 0,5" stroke="var(--diag-ink)" stroke-width="1.4" stroke-linecap="round" />
+              </g>
+
+              <line x1="729" y1="139" x2="764" y2="139" stroke="var(--diag-ink-muted)" stroke-width="1.6" marker-end="url(#ed-chev-muted)" />
+
+              <!-- Epilogue Box -->
+              <rect x="770" y="76" width="248" height="126" rx="11" fill="var(--diag-accent-violet-soft)" stroke="var(--diag-accent-violet)" stroke-width="1.15" />
+              <text x="894" y="106" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="13" font-weight="700" fill="var(--diag-ink)">FP32 Master Accumulator</text>
+              <text x="894" y="126" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.4" fill="var(--diag-ink-body)">Y = s_blk(Q4(H)·W4) + H_out·W8</text>
+              <rect x="794" y="144" width="200" height="38" rx="7" fill="var(--diag-surface-hi)" stroke="var(--diag-border-soft)" stroke-width="0.9" />
+              <text x="894" y="167" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.5" font-weight="600" fill="var(--diag-accent-green)">SNR 38.6 dB · ΔEval −0.08 pt</text>
+
+              <!-- Compact Inline Legend (Color + Dash Redundant Encoding) -->
+              <g transform="translate(20, 266)">
+                <line x1="0" y1="0" x2="28" y2="0" stroke="var(--diag-accent-blue)" stroke-width="1.7" />
+                <text x="36" y="4" font-family="var(--diag-font-mono)" font-size="10.5" fill="var(--diag-ink-muted)">NVFP4 Block-16 path (solid)</text>
+                <line x1="256" y1="0" x2="284" y2="0" stroke="var(--diag-accent-terracotta)" stroke-width="1.7" stroke-dasharray="6 4" />
+                <text x="292" y="4" font-family="var(--diag-font-mono)" font-size="10.5" fill="var(--diag-ink-muted)">Sparse FP8 outlier bypass (dashed)</text>
+                <circle cx="576" cy="0" r="2.8" fill="var(--diag-ink)" />
+                <text x="586" y="4" font-family="var(--diag-font-mono)" font-size="10.5" fill="var(--diag-ink-muted)">T-junction split</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="figure-caption">
+          <span class="fig-tag">FIGURE 1</span>
+          <strong>Dual-path Block-16 NVFP4 quantization and sparse outlier bypass.</strong>
+          Embedded directly via the locked <code>top-tier-diagram</code> v1.0 <code>--diag-*</code> contract: transparent canvas, responsive <code>viewBox</code>, zero baked-in outer figure numbering, and instant dark/light polarity synchronization.
+        </figcaption>
+      </figure>
+
+      <!-- Section 3: Sortable Multi-View Benchmark Switcher -->
+      <section id="benchmarks" class="prose-col">
+        <h2>Matches BF16 reasoning accuracy while cutting activation memory by 61%</h2>
+        <p>
+          Across five long-horizon reasoning suites evaluated at 64k–128k rollout budgets, Block-16 NVFP4 matches the full-precision BF16 baseline within measurement noise while delivering a 2.84× wall-clock step speedup. Click column headers to re-sort or toggle between the tabular CI view, interactive Pareto frontier, and normalized bar comparison.
+        </p>
+      </section>
+
+      <div class="bench-panel breakout-wide" data-benchmark>
+        <div class="bench-toolbar">
+          <div class="bench-title-group">
+            <div class="bench-title">Long-Context Reasoning Benchmark Suite (Template Sample Data)</div>
+            <div class="bench-subtitle">Mean accuracy (%) ± 95% bootstrap CI · 32B MoE checkpoint · 64k rollout cap</div>
+          </div>
+          <div class="bench-controls">
+            <div class="segmented-control" role="tablist" aria-label="Filter model family">
+              <button type="button" role="tab" aria-selected="true" data-cat-btn="all">All</button>
+              <button type="button" role="tab" aria-selected="false" data-cat-btn="quantized">Quantized</button>
+              <button type="button" role="tab" aria-selected="false" data-cat-btn="full">Full Prec.</button>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Switch benchmark view">
+              <button type="button" role="tab" aria-selected="true" data-view-btn="table">Table</button>
+              <button type="button" role="tab" aria-selected="false" data-view-btn="pareto">Pareto</button>
+              <button type="button" role="tab" aria-selected="false" data-view-btn="bars">Bars</button>
+            </div>
+          </div>
+        </div>
+        <div class="bench-view" data-bench-view="table"></div>
+        <div class="bench-view" data-bench-view="pareto" hidden></div>
+        <div class="bench-view" data-bench-view="bars" hidden></div>
+        <script type="application/json">
+          {
+            "primaryMetric": "avg",
+            "paretoX": "stepMs",
+            "paretoXLabel": "Step Latency (ms / step, lower is better)",
+            "paretoYLabel": "Mean Reasoning Score (%)",
+            "paretoXLowerBetter": true,
+            "columns": [
+              { "key": "model", "label": "Training Recipe", "numeric": false },
+              { "key": "avg", "label": "Mean Score", "numeric": true, "ciKey": "ci" },
+              { "key": "math", "label": "Math-Hard", "numeric": true, "unit": "%" },
+              { "key": "code", "label": "Code-Verify", "numeric": true, "unit": "%" },
+              { "key": "stepMs", "label": "Step Time", "numeric": true, "unit": " ms", "lowerBetter": true },
+              { "key": "memGb", "label": "Act. Mem", "numeric": true, "unit": " GB", "lowerBetter": true }
+            ],
+            "rows": [
+              { "model": "Block-16 NVFP4 + Outlier Gate", "short": "NVFP4 (Ours)", "category": "quantized", "ours": true, "avg": 78.4, "ci": 0.9, "math": 81.2, "code": 75.6, "stepMs": 148.0, "memGb": 18.4 },
+              { "model": "BF16 Reference Baseline", "short": "BF16 Ref", "category": "full", "ours": false, "avg": 78.5, "ci": 0.8, "math": 81.4, "code": 75.6, "stepMs": 420.0, "memGb": 47.6 },
+              { "model": "MXFP8 Per-Block 32", "short": "MXFP8", "category": "quantized", "ours": false, "avg": 78.1, "ci": 1.0, "math": 80.7, "code": 75.5, "stepMs": 236.0, "memGb": 26.8 },
+              { "model": "NVFP4 (No Outlier Bypass)", "short": "NVFP4 Raw", "category": "quantized", "ours": false, "avg": 74.2, "ci": 1.4, "math": 76.5, "code": 71.9, "stepMs": 141.0, "memGb": 17.9 },
+              { "model": "Per-Tensor INT4 Static", "short": "INT4 Static", "category": "quantized", "ours": false, "avg": 63.8, "ci": 2.1, "math": 65.1, "code": 62.5, "stepMs": 139.0, "memGb": 17.6 }
+            ]
+          }
+        </script>
+      </div>
+
+      <!-- Section 4: Collapsible Diagnostics & Ablation Traces -->
+      <section id="ablations" class="prose-col" data-drawer-group>
+        <h2>Diagnostic traces expose where naive 4-bit scaling diverges</h2>
+        <p>
+          To keep the narrative concise while preserving full engineering auditability, raw training logs and per-layer kurtosis diagnostics live inside native collapsible drawers below.
+        </p>
+        <div class="drawer-controls">
+          <button type="button" class="drawer-ctrl-btn" data-expand-all>Expand all</button>
+          <button type="button" class="drawer-ctrl-btn" data-collapse-all>Collapse all</button>
+        </div>
+        <div class="drawer-stack">
+          <details class="trace-drawer" open>
+            <summary>
+              <span class="trace-summary-left">
+                <span class="trace-status trace-status--pass">PASS</span>
+                <span>Step 18,400 · Layer 28 Kurtosis Spike Recovery</span>
+              </span>
+              <span class="trace-meta">grad_norm 0.41 · 0 NaNs</span>
+            </summary>
+            <div class="trace-body">
+              <p style="margin-bottom:0.5rem;">Outlier gate dynamically routes 11 channels (0.27% of tile width) into the E4M3 stream during a 9.4σ attention spike; loss stays monotone.</p>
+              <pre><code>[step=18400] layer=28 max_abs=48.21 block16_snr=38.4dB bypass_lanes=11/4096 (0.27%)
+[step=18400] loss_bf16=1.1428 loss_nvfp4=1.1434 delta=+0.0006 grad_norm=0.412</code></pre>
+            </div>
+          </details>
+          <details class="trace-drawer">
+            <summary>
+              <span class="trace-summary-left">
+                <span class="trace-status trace-status--fail">FAIL</span>
+                <span>Ablation · Naive INT4 Without Block-16 Scaling (Diverged at Step 6,200)</span>
+              </span>
+              <span class="trace-meta">grad_norm 14.8 · collapsed</span>
+            </summary>
+            <div class="trace-body">
+              <p style="margin-bottom:0.5rem;">Per-tensor max-abs quantization forces 96.4% of non-outlier coordinates into the ±1 quantization bin, triggering irreversible entropy collapse.</p>
+              <pre><code>[step=06180] layer=28 max_abs=51.04 tensor_snr=14.1dB zero_bin_ratio=96.4%
+[step=06200] loss_int4=3.8912 (diverged +2.64 vs ref) -> run terminated</code></pre>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Section 5: Limitations -->
+      <section id="limitations" class="prose-col">
+        <h2>Limitations and open questions</h2>
+        <ul class="editorial-list">
+          <li><strong>Hardware specificity:</strong> The 2.84× kernel speedup relies on native FP4 Tensor Core micro-scaling instructions; older Ampere/Hopper GPUs see memory savings without proportional compute speedup.</li>
+          <li><strong>Embedding &amp; LM head sensitivity:</strong> Vocabulary projection layers remain in BF16/FP8 because quantizing rare token embeddings below 6 bits degrades multilingual recall.</li>
+          <li><strong>Extreme distribution shift:</strong> When fine-tuning on synthetic code traces with abrupt sequence-length jumps (4k → 128k), warm-starting the outlier threshold τ over 200 steps prevents early false triggers.</li>
+        </ul>
+      </section>
+
+      <hr class="editorial-rule" />
+
+      <!-- Section 6: Citation & CLI Reproduction -->
+      <section id="citation" class="prose-col">
+        <h2 style="margin-top:0;">Citation &amp; quick reproduction</h2>
+        <p>Reference BibTeX entry and minimal benchmark reproduction command with one-click copy support:</p>
+
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>BibTeX</span>
+            <button type="button" class="copy-btn" data-copy-target="#bibtex-block">Copy BibTeX</button>
+          </div>
+          <pre><code id="bibtex-block">@techreport{milestone2026sub4bit,
+  title  = {Calibrated Sub-4-Bit Blockwise Training for Long-Horizon Reasoning},
+  author = {Systems and Post-Training Group},
+  year   = {2026},
+  month  = {dec},
+  note   = {Technical Report Template (top-tier-project-page)}
+}</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>Reproduction CLI</span>
+            <button type="button" class="copy-btn" data-copy-target="#cli-block">Copy CLI</button>
+          </div>
+          <pre><code id="cli-block">python -m block16.eval --checkpoint ckpt_32b_nvfp4 --suite reasoning_128k --seed 42</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Archetype A1 · Warm Editorial Parchment (<code>top-tier-project-page</code> v1.0)</span>
+      <span>Synced 1:1 with <code>top-tier-diagram</code> locked <code>--diag-*</code> tokens</span>
+    </div>
+  </footer>
+
+  <script src="../assets/project-page-components.js"></script>
+  <script>
+    /* Interactive Hero Quantization Field Canvas (Renders synchronously on frame 0; zero external deps) */
+    (() => {
+      const canvas = document.getElementById('quant-field-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const modes = {
+        bf16:  { levels: 256, outlierClamped: false, snr: '52.1 dB', bits: '16.0 b/el', clamp: '0.00%', speed: '1.00×', label: 'BF16 Continuous Reference' },
+        nvfp4: { levels: 14,  outlierClamped: false, snr: '38.6 dB', bits: '4.12 b/el', clamp: '0.28%', speed: '2.84×', label: 'Block-16 NVFP4 + Sparse Outlier Gate' },
+        int4:  { levels: 5,   outlierClamped: true,  snr: '14.3 dB', bits: '4.00 b/el', clamp: '96.4% zero-bin', speed: '2.91×', label: 'Naive Per-Tensor INT4 (Outlier Saturation)' }
+      };
+      let activeMode = 'nvfp4';
+      let phase = 0.6;
+
+      function sampleSignal(t, p) {
+        const base = 0.36 * Math.sin(t * Math.PI * 3.2 + p) + 0.22 * Math.cos(t * Math.PI * 7.5 - p * 0.6) + 0.12 * Math.sin(t * Math.PI * 13 + p * 0.4);
+        const spike1 = 0.92 * Math.exp(-Math.pow((t - 0.36) / 0.018, 2));
+        const spike2 = -0.78 * Math.exp(-Math.pow((t - 0.72) / 0.02, 2));
+        return base + spike1 + spike2;
+      }
+
+      function quantize(v, modeKey) {
+        if (modeKey === 'bf16') return v;
+        if (modeKey === 'nvfp4') {
+          if (Math.abs(v) > 0.72) return Math.round(v * 32) / 32; // FP8 outlier bypass
+          return Math.round(v * 11) / 11;
+        }
+        // Naive INT4 scaled by global outlier spike -> collapses small values
+        const step = 0.42;
+        return Math.max(-1.05, Math.min(1.05, Math.round(v / step) * step));
+      }
+
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.max(300, Math.round(rect.width));
+        const h = Math.max(200, Math.round(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cs = getComputedStyle(document.documentElement);
+        const bg = cs.getPropertyValue('--diag-bg').trim() || '#FAFAF8';
+        const border = cs.getPropertyValue('--page-border').trim() || '#DCDAD0';
+        const muted = cs.getPropertyValue('--page-ink-muted').trim() || '#6C6B65';
+        const ink = cs.getPropertyValue('--page-ink').trim() || '#141413';
+        const accent = cs.getPropertyValue('--page-accent').trim() || '#C05635';
+        const blue = cs.getPropertyValue('--diag-accent-blue').trim() || '#2A78D6';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const padX = 36, padY = 28;
+        const plotW = w - padX * 2;
+        const plotH = h - padY * 2;
+        const midY = padY + plotH * 0.52;
+
+        // Subtle Block-16 vertical partition grid
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        const blocks = 16;
+        for (let i = 0; i <= blocks; i++) {
+          const x = padX + (i / blocks) * plotW;
+          ctx.beginPath();
+          ctx.moveTo(x, padY);
+          ctx.lineTo(x, h - padY);
+          ctx.stroke();
+        }
+        // Zero axis
+        ctx.beginPath();
+        ctx.moveTo(padX, midY);
+        ctx.lineTo(w - padX, midY);
+        ctx.stroke();
+
+        // Highlight outlier lane band
+        const outlierX = padX + 0.36 * plotW;
+        ctx.fillStyle = accent + '1C';
+        ctx.fillRect(outlierX - 18, padY, 36, plotH);
+
+        const samples = 220;
+        // 1. Draw BF16 continuous reference curve (soft muted hairline)
+        ctx.beginPath();
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 3]);
+        for (let i = 0; i <= samples; i++) {
+          const t = i / samples;
+          const x = padX + t * plotW;
+          const y = midY - sampleSignal(t, phase) * (plotH * 0.34);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 2. Draw active quantized reconstruction (crisp stepped trace)
+        ctx.beginPath();
+        ctx.strokeStyle = activeMode === 'int4' ? accent : blue;
+        ctx.lineWidth = 2.2;
+        for (let i = 0; i <= samples; i++) {
+          const t = i / samples;
+          const x = padX + t * plotW;
+          const q = quantize(sampleSignal(t, phase), activeMode);
+          const y = midY - q * (plotH * 0.34);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // 3. Callout tag on outlier peak
+        const peakY = midY - sampleSignal(0.36, phase) * (plotH * 0.34);
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(outlierX, peakY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '600 11px "Cascadia Code", Consolas, monospace';
+        ctx.fillStyle = ink;
+        ctx.fillText(modes[activeMode].label, padX + 4, 17);
+        if (w >= 460) {
+          ctx.fillStyle = accent;
+          ctx.fillText(activeMode === 'nvfp4' ? 'FP8 Outlier Lane (0.28%)' : (activeMode === 'int4' ? 'Global Scale Saturated!' : 'Full Precision'), Math.min(w - 190, outlierX + 12), Math.max(padY + 18, peakY + 4));
+        } else {
+          ctx.fillStyle = accent;
+          ctx.fillText(activeMode === 'nvfp4' ? 'Outlier Bypass (0.28%)' : (activeMode === 'int4' ? 'Saturated!' : 'FP16/BF16'), padX + 4, h - 10);
+        }
+      }
+
+      document.querySelectorAll('[data-qmode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.getAttribute('data-qmode');
+          document.querySelectorAll('[data-qmode]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          const m = modes[activeMode];
+          document.getElementById('q-snr').textContent = m.snr;
+          document.getElementById('q-bits').textContent = m.bits;
+          document.getElementById('q-clamp').textContent = m.clamp;
+          document.getElementById('q-speed').textContent = m.speed;
+          draw();
+        });
+      });
+
+      const ro = new ResizeObserver(draw);
+      ro.observe(canvas.parentElement);
+      const mo = new MutationObserver(draw);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      draw();
+      let rafId = null;
+      const tick = () => {
+        phase += 0.008;
+        draw();
+        rafId = requestAnimationFrame(tick);
+      };
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        rafId = requestAnimationFrame(tick);
+      }
+      window.addEventListener('pagehide', () => { if (rafId) cancelAnimationFrame(rafId); });
+    })();
+  </script>
+</body>
+</html>

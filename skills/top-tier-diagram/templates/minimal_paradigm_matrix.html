@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Template: Minimalist S1 Paradigm Contrast Matrix</title>
+  <style>
+    :root {
+      /* Standardized Web-Embedding Diagram Tokens — Academic Crisp (polarity: light) */
+      --diag-bg: #FFFFFF;
+      --diag-surface: #FAF9F5;
+      --diag-surface-cool: #F4F7FA;
+      --diag-ink: #1C1C1E;
+      --diag-ink-sub: #475569;
+      --diag-ink-muted: #6E6E73;
+      --diag-border: #CBD5E1;
+      --diag-border-strong: #94A3B8;
+      --diag-accent-blue: #3A6FB2;     --diag-accent-blue-soft: #CBE0F7;
+      --diag-accent-mint: #4A8548;     --diag-accent-mint-soft: #D6EED3;
+      --diag-accent-violet: #6654C2;   --diag-accent-violet-soft: #E6E1FB;
+      --diag-accent-butter: #AD8624;   --diag-accent-butter-soft: #FDF3C5;
+      --diag-accent-coral: #B95D54;    --diag-accent-coral-soft: #F7D5CF;
+      --diag-accent-bus: #824B50;
+      --diag-font-sans: "Helvetica Neue", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --diag-font-display: "SF Pro Display", "Helvetica Neue", "DIN Next LT Pro", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", sans-serif;
+      --diag-font-serif: "Sitka Display", "Georgia", "Cambria", "Noto Serif", "Liberation Serif", "Noto Serif SC", serif;
+      --diag-font-mono: "Cascadia Code", "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", monospace;
+      --diag-font-math: "Cambria Math", "STIX Two Math", "Cambria", math, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--diag-bg);
+      font-family: var(--diag-font-sans);
+      color: var(--diag-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .artboard {
+      width: 1080px;
+      background: var(--diag-bg);
+      padding: 20px 24px;
+    }
+    .svg-stage { display: block; width: 100%; height: auto; }
+    .row-title { font-family: var(--diag-font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; fill: var(--diag-ink); }
+    .row-title-focus { fill: var(--diag-accent-blue); }
+    .row-sub { font-family: var(--diag-font-sans); font-size: 11.5px; font-weight: 400; fill: var(--diag-ink-muted); }
+    .legend-lbl { font-family: var(--diag-font-sans); font-size: 11.5px; font-weight: 500; fill: var(--diag-ink-sub); }
+    .axis-lbl { font-family: var(--diag-font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em; fill: var(--diag-ink-muted); }
+    .micro-note { font-family: var(--diag-font-sans); font-size: 11px; font-weight: 400; fill: var(--diag-ink-muted); }
+  </style>
+</head>
+<body>
+  <!-- Tier S Minimalist S1 Scaffold: 3-Row Paradigm Contrast (>= 65% open canvas, 1 spotlight hue, 2 primitives) -->
+  <div class="artboard" data-diagram-root data-theme="academic-crisp" data-theme-polarity="light">
+    <svg class="svg-stage" viewBox="0 0 1032 396" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1032" height="396" fill="var(--diag-bg)" data-diag-backdrop />
+      <defs>
+        <marker id="chev-axis" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="#94A3B8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <!-- Top-Right Quiet 2-Primitive Legend (Dieter Rams Economy) -->
+      <g transform="translate(766, 28)">
+        <rect x="-5.5" y="-5.5" width="11" height="11" rx="1.5" transform="translate(8, 0) rotate(45)" fill="var(--diag-accent-blue)" />
+        <text x="24" y="4" class="legend-lbl">Control Event</text>
+        <rect x="128" y="-6" width="26" height="12" rx="5" fill="#E6ECF3" />
+        <text x="164" y="4" class="legend-lbl">Compute Span</text>
+      </g>
+
+      <!-- Row 1 (y=102): Baseline A — Pre-committed / Blocking -->
+      <g>
+        <text x="28" y="98" class="row-title">Baseline A</text>
+        <text x="28" y="118" class="row-sub">fixed upfront schedule</text>
+
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(278, 102) rotate(45)" fill="var(--diag-accent-blue)" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(304, 102) rotate(45)" fill="var(--diag-accent-blue)" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(330, 102) rotate(45)" fill="var(--diag-accent-blue)" />
+        <line x1="348" y1="102" x2="378" y2="102" stroke="#94A3B8" stroke-width="1.25" marker-end="url(#chev-axis)" />
+        <rect x="390" y="88" width="606" height="28" rx="6" fill="#E6ECF3" />
+      </g>
+
+      <!-- Row 2 (y=204): Baseline B — Stop-and-Wait Segments -->
+      <g>
+        <text x="28" y="200" class="row-title">Baseline B</text>
+        <text x="28" y="220" class="row-sub">pauses at each boundary</text>
+
+        <rect x="268" y="190" width="196" height="28" rx="6" fill="#E6ECF3" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(486, 204) rotate(45)" fill="var(--diag-accent-blue)" />
+        <rect x="508" y="190" width="184" height="28" rx="6" fill="#E6ECF3" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(714, 204) rotate(45)" fill="var(--diag-accent-blue)" />
+        <rect x="736" y="190" width="260" height="28" rx="6" fill="#E6ECF3" />
+        <text x="600" y="242" text-anchor="middle" class="micro-note">idle gap waits for synchronization</text>
+      </g>
+
+      <!-- Row 3 (y=306): Proposed Method (Ours) — Continuous Spotlight -->
+      <g>
+        <text x="28" y="302" class="row-title row-title-focus">Proposed (Ours)</text>
+        <text x="28" y="322" class="row-sub">continuous, zero stall</text>
+
+        <rect x="268" y="292" width="728" height="28" rx="6" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1" />
+        <!-- 4 injected events with crisp 1.5px stems -->
+        <line x1="396" y1="274" x2="396" y2="298" stroke="var(--diag-accent-blue)" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(396, 268) rotate(45)" fill="var(--diag-accent-blue)" />
+
+        <line x1="564" y1="274" x2="564" y2="298" stroke="var(--diag-accent-blue)" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(564, 268) rotate(45)" fill="var(--diag-accent-blue)" />
+
+        <line x1="732" y1="274" x2="732" y2="298" stroke="var(--diag-accent-blue)" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(732, 268) rotate(45)" fill="var(--diag-accent-blue)" />
+
+        <line x1="900" y1="274" x2="900" y2="298" stroke="var(--diag-accent-blue)" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="1.5" transform="translate(900, 268) rotate(45)" fill="var(--diag-accent-blue)" />
+
+        <text x="632" y="344" text-anchor="middle" class="micro-note" style="fill:var(--diag-accent-blue);">events stream asynchronously while execution stays saturated</text>
+      </g>
+
+      <!-- Bottom Whisper-Thin Time Axis -->
+      <line x1="28" y1="376" x2="956" y2="376" stroke="#CBD5E1" stroke-width="1.2" marker-end="url(#chev-axis)" />
+      <text x="970" y="380" class="axis-lbl">TIME</text>
+    </svg>
+  </div>
+</body>
+</html>

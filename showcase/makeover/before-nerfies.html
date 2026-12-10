@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SparseRoute: Dynamic Block-Selective Attention for 256k Context (2020 Nerfies Baseline)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffffff' stroke='%23cccccc'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23363636'/%3E%3C/svg%3E" />
+  <style>
+    /* Deliberate 2020 Nerfies / Bulma Anti-Pattern Baseline (100% self-authored, zero external CDN) */
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .compare-banner {
+      background: #fff3f3;
+      border-bottom: 1px solid #e2b8b8;
+      padding: 9px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #7a1c1c;
+    }
+    .compare-banner a {
+      color: #7a1c1c;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .compare-banner .banner-links {
+      display: flex;
+      gap: 14px;
+    }
+    body.clean-capture .compare-banner {
+      display: none;
+    }
+    .nerfies-top {
+      text-align: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 13px;
+      color: #4a4a4a;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .hero-center {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: #363636;
+    }
+    .authors {
+      font-size: 17px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+    .authors a {
+      color: #3273dc;
+      text-decoration: none;
+      margin: 0 4px;
+    }
+    .affils {
+      font-size: 15px;
+      color: #4a4a4a;
+      margin-bottom: 18px;
+    }
+    .button-wall {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .bulma-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: #363636;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+    }
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      color: #363636;
+      margin: 34px 0 12px;
+    }
+    .abstract-wall {
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: justify;
+      color: #000000;
+      margin: 0 0 28px;
+    }
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      padding: 12px;
+      text-align: center;
+      margin: 18px 0 10px;
+    }
+    .diagram-box canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .fig-note {
+      font-size: 13px;
+      color: #555555;
+      text-align: center;
+      margin: 8px 0 28px;
+    }
+    table.plain-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 14px 0 28px;
+    }
+    table.plain-table th,
+    table.plain-table td {
+      border: 1px solid #cccccc;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    table.plain-table th {
+      background: #f2f2f2;
+    }
+    pre.plain-bib {
+      background: #f5f5f5;
+      border: 1px solid #dddddd;
+      padding: 14px;
+      font-size: 12px;
+      overflow-x: auto;
+      color: #222222;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #666666;
+      padding: 20px;
+      border-top: 1px solid #eeeeee;
+    }
+  </style>
+</head>
+<body>
+  <div class="compare-banner">
+    <span>BEFORE BASELINE · Tired 2020 Nerfies/Bulma Template + Blurry Synthetic Diffusion Raster Figure</span>
+    <div class="banner-links">
+      <a href="./after-papermakeup.html">View AFTER (PaperMakeup 2026) →</a>
+      <a href="../index.html">← Back to PaperMakeup Hub</a>
+    </div>
+  </div>
+
+  <div class="nerfies-top">🏠 &nbsp; More Research ▾</div>
+
+  <main class="container">
+    <div class="hero-center">
+      <h1>SparseRoute: Dynamic Block-Selective Attention for 256k Context</h1>
+      <div class="authors">
+        <a href="#abstract">Alex Chen<sup>1</sup></a>,
+        <a href="#abstract">Priya Ramanathan<sup>2</sup></a>,
+        <a href="#abstract">Junhao Lin<sup>1</sup></a>,
+        <a href="#abstract">Elena Kovaleva<sup>2</sup></a>,
+        <a href="#abstract">Marcus Okafor<sup>1</sup></a>
+      </div>
+      <div class="affils">
+        <sup>1</sup>Open Systems Institute &nbsp;&nbsp; <sup>2</sup>Northshore ML Lab
+      </div>
+      <div class="button-wall">
+        <a class="bulma-btn" href="#abstract">📄 Paper</a>
+        <a class="bulma-btn" href="#method">📝 arXiv</a>
+        <a class="bulma-btn" href="#results">💻 Code</a>
+        <a class="bulma-btn" href="#results">🤗 Weights</a>
+        <a class="bulma-btn" href="#bibtex">🎥 Video</a>
+      </div>
+    </div>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract-wall">
+        Transformer language models face quadratic prefill latency and prohibitive KV-cache bandwidth when scaling to 256k-token reasoning contexts. Prior sparse attention methods rely either on static sliding windows that drop distant retrieval needles or on token-level dynamic pruning that causes severe uncoalesced memory reads on modern GPUs. In this work, we present SparseRoute, a hardware-aligned block-selective attention mechanism that partitions the key-value cache into contiguous 64-token blocks, summarizes each block via lightweight learned mean-max landmarks, and dispatches a fused top-k sparse FlashAttention kernel over only the 16 highest-scoring blocks per query head. Across RULER-256k, Needle-in-a-Haystack, and LongBench-v2, SparseRoute-7B achieves 94.2% retrieval recall (within 0.6 points of full dense attention) while accelerating 256k prefill by 3.8x and reducing KV-cache memory traffic by 71% with only 0.08 perplexity drift. Because routing occurs purely at contiguous 64-token block boundaries, SparseRoute drops cleanly into standard paged-attention inference engines without custom allocator changes or multi-stage fine-tuning pipelines.
+      </p>
+    </section>
+
+    <section id="method">
+      <h2>Method</h2>
+      <div class="diagram-box">
+        <canvas id="synthetic-diffusion-fig" width="920" height="330" aria-label="Synthetic illustration of blurry diffusion-generated raster architecture diagram anti-pattern"></canvas>
+      </div>
+      <p class="fig-note">
+        Figure 1: Overview of SparseRoute architecture (synthetic reproduction of typical blurry, uneditable white-box raster diagram with warped glyphs &amp; poor dark-mode compatibility).
+      </p>
+    </section>
+
+    <section id="results">
+      <h2>Experiments</h2>
+      <table class="plain-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>RULER-256k</th>
+            <th>NIAH-256k</th>
+            <th>LongBench-v2</th>
+            <th>Prefill (256k)</th>
+            <th>KV Traffic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Dense FlashAttn-3</td><td>94.8</td><td>98.1</td><td>58.4</td><td>11.4 s</td><td>100%</td></tr>
+          <tr><td>SlidingWindow-32k</td><td>41.2</td><td>34.5</td><td>44.1</td><td>1.9 s</td><td>13%</td></tr>
+          <tr><td>StreamingLLM</td><td>48.9</td><td>52.0</td><td>46.8</td><td>2.1 s</td><td>16%</td></tr>
+          <tr><td>Quest-TopK (token)</td><td>89.4</td><td>93.2</td><td>55.1</td><td>5.6 s</td><td>36%</td></tr>
+          <tr><td><b>SparseRoute-7B (Ours)</b></td><td><b>94.2</b></td><td><b>97.6</b></td><td><b>58.0</b></td><td><b>3.0 s</b></td><td><b>29%</b></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <pre class="plain-bib">@article{chen2026sparseroute,
+  title   = {SparseRoute: Dynamic Block-Selective Attention for 256k Context},
+  author  = {Chen, Alex and Ramanathan, Priya and Lin, Junhao and Kovaleva, Elena and Okafor, Marcus},
+  journal = {arXiv preprint arXiv:2612.00000},
+  year    = {2026}
+}</pre>
+    </section>
+  </main>
+
+  <footer>
+    This synthetic baseline recreates 2020 Nerfies/Bulma conventions for side-by-side comparison with PaperMakeup.
+  </footer>
+
+  <script>
+    if (new URLSearchParams(location.search).get('clean') === '1') {
+      document.body.classList.add('clean-capture');
+    }
+    // 100% procedural Canvas rendering of a typical blurry AI-generated raster paper diagram anti-pattern
+    (function drawSyntheticSlopDiagram() {
+      const c = document.getElementById('synthetic-diffusion-fig');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      // Muddy off-white gradient glow backdrop typical of raster image gen
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#fdf9ff');
+      bg.addColorStop(0.5, '#f6f9ff');
+      bg.addColorStop(1, '#fff7f3');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft neon glow blobs (classic AI slop)
+      ctx.save();
+      ctx.filter = 'blur(26px)';
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.16)';
+      ctx.beginPath(); ctx.arc(170, 95, 110, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.beginPath(); ctx.arc(740, 210, 120, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Apply soft diffusion fuzz to boxes & pseudo-glyphs
+      ctx.save();
+      ctx.filter = 'blur(0.85px)';
+
+      function sloppyBox(x, y, w, h, fill, stroke, title, sub, tilt) {
+        ctx.save();
+        ctx.translate(x + w / 2, y + h / 2);
+        ctx.rotate(tilt || 0);
+        ctx.shadowColor = 'rgba(70, 50, 120, 0.22)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 5;
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2, w, h, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#1d1630';
+        ctx.font = 'bold 16px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(title, 0, -4);
+        ctx.fillStyle = '#534a6e';
+        ctx.font = '12px Arial, sans-serif';
+        ctx.fillText(sub, 0, 18);
+        ctx.restore();
+      }
+
+      // Crooked wobbly arrows
+      function crookedArrow(x1, y1, x2, y2, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.bezierCurveTo(x1 + 28, y1 - 14, x2 - 26, y2 + 12, x2, y2);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x2 + 6, y2);
+        ctx.lineTo(x2 - 7, y2 - 6);
+        ctx.lineTo(x2 - 5, y2 + 7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Cluttered title baked inside the image (another anti-pattern!)
+      ctx.fillStyle = '#4c1d95';
+      ctx.font = 'bold 18px Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Figure 1: SPλRSE R0UTE ATTENTlON FRλMEWORK (256K)', W / 2, 34);
+
+      sloppyBox(34, 108, 162, 114, '#ede9fe', '#8b5cf6', '1NPUT T0KENS', '256k seq [B,L,d]', -0.015);
+      sloppyBox(236, 86, 178, 134, '#e0f2fe', '#0284c7', 'BL0CK P00L', '64-tok m3an/max', 0.012);
+      sloppyBox(454, 104, 186, 126, '#fce7f3', '#db2777', 'T0P-K R0UTER', 's0ftmx(q*K/√d)', -0.012);
+      sloppyBox(688, 92, 194, 132, '#dcfce7', '#16a34a', 'FUSED KERNEL', 'Spars3 FlshAttn', 0.015);
+
+      crookedArrow(198, 160, 232, 154, '#7c3aed');
+      crookedArrow(416, 152, 449, 164, '#0284c7');
+      crookedArrow(642, 166, 682, 156, '#db2777');
+
+      // Weird hallucinated sub-bar at bottom with overlapping text
+      sloppyBox(220, 252, 490, 52, '#fef3c7', '#d97706', 'KV-CλCHE BλNK  ·  71% SλV1NGS  ·  LλYER_N0RM', 'uneditable baked raster PNG — turns into glaring white box in dark mode', 0.004);
+      crookedArrow(540, 232, 470, 250, '#d97706');
+
+      ctx.restore();
+
+      // Subtle compression speckle noise overlay
+      ctx.fillStyle = 'rgba(120, 100, 150, 0.05)';
+      for (let i = 0; i < 420; i++) {
+        const nx = (i * 97) % W;
+        const ny = (i * 53 + 17) % H;
+        ctx.fillRect(nx, ny, 2, 2);
+      }
+    })();
+  </script>
+</body>
+</html>

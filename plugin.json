@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "paper-makeup",
+  "displayName": "PaperMakeup",
+  "version": "1.0.0",
+  "description": "Frontier-lab post-Nerfies AI project pages + deterministic HTML/SVG/MathML research diagrams locked 1:1 by 54 --diag-* CSS tokens and verified by zero-dependency Chrome CDP QA gates.",
+  "author": {
+    "name": "PaperMakeup Contributors"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ZicoZhou10/PaperMakeup",
+  "repository": "https://github.com/ZicoZhou10/PaperMakeup",
+  "keywords": [
+    "ai-research",
+    "project-page",
+    "scientific-diagrams",
+    "svg",
+    "mathml",
+    "agent-skills",
+    "anti-slop",
+    "chrome-cdp"
+  ],
+  "skills": [
+    "./skills/top-tier-project-page",
+    "./skills/top-tier-diagram"
+  ]
+}

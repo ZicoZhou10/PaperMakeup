@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Template: Obsidian Systems Dark-Mode Elevation</title>
+  <style>
+    :root {
+      /* Standardized Web-Embedding Diagram Tokens — Obsidian Systems Dark (polarity: dark) */
+      --diag-bg: #10120F;
+      --diag-surface: #151A15;
+      --diag-surface-2: #1A1C19;
+      --diag-surface-3: #252B25;
+      --diag-pill-green: #263727;
+      --diag-pill-cyan: #182529;
+      --diag-step-bg: #2A3029;
+      --diag-border: #3B4539;
+      --diag-ink: #E3E5E1;
+      --diag-ink-muted: #A8ABA6;
+      --diag-accent-green: #7FEE64;
+      --diag-accent-cyan: #40C6ED;
+      --diag-accent-violet: #C29BFC;
+      --diag-accent-amber: #F5A623;
+      --diag-font-sans: "Helvetica Neue", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --diag-font-mono: "Cascadia Code", "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--diag-bg); font-family: var(--diag-font-mono); color: var(--diag-ink); }
+    .canvas { width: 1120px; background: var(--diag-bg); padding: 24px 28px; }
+    .title { font-family: var(--diag-font-sans); font-size: 17px; font-weight: 600; fill: var(--diag-ink); }
+    .sub { font-family: var(--diag-font-mono); font-size: 11px; fill: var(--diag-ink-muted); }
+    .pill-txt { font-family: var(--diag-font-mono); font-size: 11px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="canvas" data-diagram-root data-theme="obsidian-systems-dark" data-theme-polarity="dark">
+    <svg viewBox="0 0 1064 370" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1064" height="370" rx="10" fill="var(--diag-bg)" data-diag-backdrop />
+      <defs>
+        <marker id="chev-cyan" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M1,1 L6.5,4 L1,7" fill="none" stroke="#40C6ED" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+        <marker id="chev-mid" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M1,1 L6.5,4 L1,7" fill="none" stroke="#A8ABA6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect x="8" y="102" width="212" height="162" rx="10" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+      <rect x="24" y="118" width="120" height="24" rx="4" fill="var(--diag-pill-cyan)" />
+      <text x="34" y="134" class="pill-txt" fill="var(--diag-accent-cyan)">Control Plane</text>
+      <circle cx="192" cy="130" r="11" fill="var(--diag-step-bg)" />
+      <text x="192" y="134" text-anchor="middle" font-size="11.5" fill="var(--diag-ink)">1</text>
+      <text x="24" y="176" class="title">Dispatcher</text>
+      <text x="24" y="202" class="sub">Schedules shards across</text>
+      <text x="24" y="218" class="sub">isolated worker pools</text>
+
+      <rect x="308" y="16" width="448" height="304" rx="10" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="1" />
+      <text x="328" y="44" class="pill-txt" style="font-size:13px; font-weight:600;" fill="var(--diag-accent-green)">Worker Pool Cluster</text>
+      <circle cx="728" cy="39" r="11" fill="var(--diag-step-bg)" />
+      <text x="728" y="43" text-anchor="middle" font-size="11.5" fill="var(--diag-ink)">2</text>
+
+      <g transform="translate(328,68)">
+        <rect width="194" height="96" rx="9" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+        <rect x="14" y="14" width="94" height="24" rx="4" fill="var(--diag-pill-green)" />
+        <text x="24" y="30" class="pill-txt" fill="var(--diag-ink)">Worker 01</text>
+        <rect x="14" y="50" width="94" height="24" rx="4" fill="var(--diag-surface-3)" />
+        <text x="24" y="66" class="pill-txt" fill="var(--diag-ink)">Verifier</text>
+        <circle cx="164" cy="48" r="9" fill="#7FEE64" fill-opacity="0.16" stroke="#7FEE64" stroke-width="1.1" />
+        <path d="M160 48 l3 3 5 -6" fill="none" stroke="#7FEE64" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <g transform="translate(542,68)">
+        <rect width="194" height="96" rx="9" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+        <rect x="14" y="14" width="94" height="24" rx="4" fill="var(--diag-pill-green)" />
+        <text x="24" y="30" class="pill-txt" fill="var(--diag-ink)">Worker 02</text>
+        <rect x="14" y="50" width="94" height="24" rx="4" fill="var(--diag-surface-3)" />
+        <text x="24" y="66" class="pill-txt" fill="var(--diag-ink)">Verifier</text>
+        <circle cx="164" cy="48" r="9" fill="none" stroke="#40C6ED" stroke-width="1.3" stroke-dasharray="3.2 2.8" />
+      </g>
+
+      <g transform="translate(328,184)">
+        <rect width="194" height="96" rx="9" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+        <rect x="14" y="14" width="94" height="24" rx="4" fill="var(--diag-pill-green)" />
+        <text x="24" y="30" class="pill-txt" fill="var(--diag-ink)">Worker 03</text>
+        <rect x="14" y="50" width="94" height="24" rx="4" fill="var(--diag-surface-3)" />
+        <text x="24" y="66" class="pill-txt" fill="var(--diag-ink)">Verifier</text>
+        <circle cx="164" cy="48" r="9" fill="#C29BFC" fill-opacity="0.16" stroke="#C29BFC" stroke-width="1.1" />
+        <path d="M161 45 l6 6 M167 45 l-6 6" fill="none" stroke="#C29BFC" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+
+      <g transform="translate(542,184)">
+        <rect width="194" height="96" rx="9" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+        <rect x="14" y="14" width="94" height="24" rx="4" fill="var(--diag-pill-green)" />
+        <text x="24" y="30" class="pill-txt" fill="var(--diag-ink)">Worker 04</text>
+        <rect x="14" y="50" width="94" height="24" rx="4" fill="var(--diag-surface-3)" />
+        <text x="24" y="66" class="pill-txt" fill="var(--diag-ink)">Verifier</text>
+        <circle cx="164" cy="48" r="9" fill="#7FEE64" fill-opacity="0.16" stroke="#7FEE64" stroke-width="1.1" />
+        <path d="M160 48 l3 3 5 -6" fill="none" stroke="#7FEE64" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      <rect x="844" y="102" width="212" height="162" rx="10" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+      <rect x="860" y="118" width="120" height="24" rx="4" fill="var(--diag-pill-cyan)" />
+      <text x="870" y="134" class="pill-txt" fill="var(--diag-accent-cyan)">Telemetry Plane</text>
+      <circle cx="1028" cy="130" r="11" fill="var(--diag-step-bg)" />
+      <text x="1028" y="134" text-anchor="middle" font-size="11.5" fill="var(--diag-ink)">3</text>
+      <text x="860" y="176" class="title">Aggregator</text>
+      <text x="860" y="202" class="sub">Collects heartbeats &amp;</text>
+      <text x="860" y="218" class="sub">verified output metrics</text>
+
+      <path d="M 220,183 C 264,183 266,116 306,116" fill="none" stroke="var(--diag-ink-muted)" stroke-width="1.35" marker-end="url(#chev-mid)" />
+      <path d="M 220,183 C 264,183 266,232 306,232" fill="none" stroke="var(--diag-ink-muted)" stroke-width="1.35" marker-end="url(#chev-mid)" />
+      <path d="M 756,116 C 800,116 802,183 842,183" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#chev-cyan)" />
+      <path d="M 756,232 C 800,232 802,183 842,183" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.35" stroke-dasharray="4 5" marker-end="url(#chev-cyan)" />
+
+      <g transform="translate(364, 344)">
+        <circle cx="8" cy="0" r="7" fill="#7FEE64" fill-opacity="0.16" stroke="#7FEE64" stroke-width="1" />
+        <path d="M5.5 0 l1.8 1.8 3.6 -4" fill="none" stroke="#7FEE64" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="22" y="4" class="sub">Passed</text>
+        <circle cx="122" cy="0" r="7" fill="#C29BFC" fill-opacity="0.16" stroke="#C29BFC" stroke-width="1" />
+        <path d="M119.6 -2.4 l4.8 4.8 M124.4 -2.4 l-4.8 4.8" fill="none" stroke="#C29BFC" stroke-width="1.15" stroke-linecap="round" />
+        <text x="136" y="4" class="sub">Failed</text>
+        <circle cx="236" cy="0" r="7" fill="none" stroke="#40C6ED" stroke-width="1.2" stroke-dasharray="3 2.5" />
+        <text x="250" y="4" class="sub">Running</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

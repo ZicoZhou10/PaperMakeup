@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en" data-theme="editorial-parchment" data-default-theme="editorial-parchment" data-alt-theme="obsidian-systems-dark" data-theme-polarity="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SparseRoute: Dynamic Block-Selective Attention for 256k Context — PaperMakeup After</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FAF9F5' stroke='%23C2C0B6'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23D97757'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23141413'/%3E%3Crect x='7' y='17' width='18' height='8' rx='2' fill='%23E8E6DC' stroke='%23141413' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <meta name="description" content="PaperMakeup 2026 transformation of SparseRoute: warm editorial parchment + obsidian dark toggle, live key-findings rail, deterministic --diag-* SVG+MathML diagram, and interactive Table/Pareto/Bars benchmark." />
+  <meta property="og:title" content="SparseRoute — PaperMakeup 2026 Makeover Showcase" />
+  <meta property="og:description" content="Same paper transformed from 2020 Nerfies + blurry raster figure into a frontier-lab editorial showcase with dual-theme --diag-* SVG+MathML." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zicozhou10.github.io/PaperMakeup/makeover/after-papermakeup.html" />
+  <meta property="og:image" content="https://zicozhou10.github.io/PaperMakeup/media/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./assets/project-page-core.css" />
+  <style>
+    body { font-family: var(--font-body-serif); }
+    .site-topbar, .side-toc, .action-bar, .hero-findings, .kpi-grid, .bench-panel, .trace-drawer summary, .site-footer, .context-meter {
+      font-family: var(--font-sans);
+    }
+
+    /* Asymmetric First-3-Seconds Editorial Hero */
+    .makeover-hero {
+      max-width: var(--page-max);
+      margin-inline: auto;
+      padding: clamp(28px, 3.8vw, 48px) clamp(16px, 3vw, 36px) clamp(24px, 3vw, 36px);
+      border-bottom: 1px solid var(--page-border);
+    }
+    .makeover-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr);
+      gap: clamp(24px, 3.6vw, 52px);
+      align-items: start;
+    }
+    .makeover-hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.05rem, 3.4vw, 3.2rem);
+      line-height: 1.07;
+      letter-spacing: -0.028em;
+      margin-top: 0.7rem;
+    }
+    .makeover-lead {
+      margin: 1rem 0 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-lead);
+      line-height: 1.54;
+      color: var(--page-ink-body);
+      max-width: 620px;
+    }
+
+    /* Right-Rail Key Findings + Live Context Sparsity Readout */
+    .hero-findings {
+      background: var(--page-surface);
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .findings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--page-border);
+    }
+    .findings-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--page-accent);
+    }
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .finding-tile {
+      background: var(--page-surface-hi);
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .finding-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--page-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .finding-lbl {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--page-ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .finding-sub {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--page-ink-body);
+    }
+
+    /* Live Context-Sparsity Micro-Meter */
+    .context-meter {
+      background: var(--page-surface-hi);
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .meter-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--page-ink-muted);
+      margin-bottom: 6px;
+    }
+    .meter-bar-row strong {
+      color: var(--page-ink);
+    }
+    .meter-blocks {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .meter-blk {
+      height: 10px;
+      border-radius: 2px;
+      background: var(--page-border);
+      transition: background-color 0.2s ease;
+    }
+    .meter-blk.is-active {
+      background: var(--page-accent);
+    }
+
+    .compare-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--page-border-strong);
+      background: var(--page-surface);
+      color: var(--page-ink);
+      text-decoration: none;
+    }
+    .compare-pill:hover {
+      border-color: var(--page-accent);
+      color: var(--page-accent);
+    }
+
+    .editorial-list {
+      padding-left: 1.25rem;
+      margin: 0 0 1.25rem;
+    }
+    .editorial-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .math-chip {
+      font-family: var(--font-math);
+      font-size: 1.02em;
+      color: var(--page-ink);
+    }
+
+    @media (max-width: 980px) {
+      .makeover-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .findings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Slim Sticky Topbar -->
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>SPARSEROUTE // 256K</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <a href="#summary" class="hide-mobile">Summary</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#ablations" class="hide-mobile">Ablations</a>
+        <a href="./before-nerfies.html" class="compare-pill">← Compare 2020 Before</a>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle Obsidian dark theme">☾ Obsidian</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Asymmetric First-3-Seconds Hero (Skeleton I) -->
+  <section id="top" class="makeover-hero" aria-label="SparseRoute overview">
+    <div class="makeover-hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span>PAPERMAKEUP AFTER DEMO</span>
+          <span aria-hidden="true">·</span>
+          <span>DECEMBER 2026</span>
+          <span aria-hidden="true">·</span>
+          <span>SYNTHETIC PAPER</span>
+        </div>
+        <h1>SparseRoute: Dynamic Block-Selective Attention for <span class="accent-text">256k Context</span></h1>
+        <p class="makeover-lead">
+          Routing attention strictly over contiguous 64-token KV blocks retains 94.2% dense recall on RULER-256k while cutting prefill latency by 3.8× and KV-cache traffic by 71%.
+        </p>
+        <p class="authors-line">
+          <strong>Alex Chen</strong><sup>1</sup>, <strong>Priya Ramanathan</strong><sup>2</sup>, <strong>Junhao Lin</strong><sup>1</sup>, <strong>Elena Kovaleva</strong><sup>2</sup>, <strong>Marcus Okafor</strong><sup>1</sup><br />
+          <sup>1</sup>Open Systems Institute · <sup>2</sup>Northshore ML Lab
+        </p>
+        <div class="action-bar">
+          <a class="action-btn action-btn--primary" href="#architecture">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5 8h6M8 5.5v5"/></svg>
+            <span>Architecture SVG</span>
+          </a>
+          <a class="action-btn" href="#benchmarks">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7M8 11V4.5M11.5 11V6"/></svg>
+            <span>Benchmarks</span>
+          </a>
+          <a class="action-btn" href="./before-nerfies.html">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 4.5L3 8l3.5 3.5M3 8h10"/></svg>
+            <span>Compare 2020 Before</span>
+          </a>
+          <a class="action-btn" href="../index.html">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 7.5L8 3l5.5 4.5V13h-3.5V9.5H6V13H2.5z"/></svg>
+            <span>PaperMakeup Hub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Rail: Key Findings + Live Context Length Switcher -->
+      <aside class="hero-findings findings-rail" aria-label="Key measured findings">
+        <div class="findings-head">
+          <span class="findings-kicker">Key Findings · 7B Model</span>
+          <div class="segmented-control" role="tablist" aria-label="Select context length">
+            <button type="button" role="tab" aria-selected="false" data-ctx="32k">32k</button>
+            <button type="button" role="tab" aria-selected="false" data-ctx="128k">128k</button>
+            <button type="button" role="tab" aria-selected="true" data-ctx="256k">256k</button>
+          </div>
+        </div>
+        <div class="findings-grid">
+          <div class="finding-tile">
+            <div class="finding-num" id="kf-speed">3.8×</div>
+            <div class="finding-lbl">Prefill Speedup</div>
+            <div class="finding-sub" id="kf-speed-sub">3.0 s vs 11.4 s dense</div>
+          </div>
+          <div class="finding-tile">
+            <div class="finding-num" id="kf-recall">94.2%</div>
+            <div class="finding-lbl">RULER Recall</div>
+            <div class="finding-sub">Within 0.6 pts of dense</div>
+          </div>
+          <div class="finding-tile">
+            <div class="finding-num" id="kf-kv">−71%</div>
+            <div class="finding-lbl">KV Bandwidth</div>
+            <div class="finding-sub">Contiguous 64-tok tiles</div>
+          </div>
+          <div class="finding-tile">
+            <div class="finding-num" id="kf-ppl">+0.08</div>
+            <div class="finding-lbl">Perplexity Drift</div>
+            <div class="finding-sub">Zero allocator changes</div>
+          </div>
+        </div>
+        <div class="context-meter" aria-live="polite">
+          <div class="meter-bar-row">
+            <span>Active Block-64 Tiles (<strong id="kf-ctx-lbl">256k</strong>)</span>
+            <strong id="kf-blocks-lbl">16 / 64 blocks kept (25%)</strong>
+          </div>
+          <div class="meter-blocks" id="meterBlocks" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Main Document: Sticky Left TOC + Narrow Prose / Wide Breakout Figures -->
+  <div class="doc-layout">
+    <aside class="side-toc" data-toc aria-label="Table of contents">
+      <div class="side-toc-title">On this page</div>
+      <ul>
+        <li><a href="#summary">1. Why Block Routing Wins</a></li>
+        <li><a href="#architecture">2. SparseRoute Architecture</a></li>
+        <li><a href="#benchmarks">3. 256k Context Benchmarks</a></li>
+        <li><a href="#ablations">4. Ablations &amp; Kernel Traces</a></li>
+        <li><a href="#limitations">5. Limitations</a></li>
+        <li><a href="#citation">6. Citation &amp; Makeover Notes</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <details class="mobile-toc">
+        <summary>On this page <span>▾</span></summary>
+        <div class="mobile-toc-links">
+          <a href="#summary">Summary</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#ablations">Ablations</a>
+          <a href="#limitations">Limitations</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </details>
+
+      <!-- Section 1 -->
+      <section id="summary" class="prose-col">
+        <h2 style="margin-top:0;">Coalesced 64-token block routing eliminates uncoalesced memory stalls</h2>
+        <div class="tldr-card">
+          <div class="tldr-label">TL;DR</div>
+          <p>
+            Token-level sparse attention saves FLOPs on paper but thrashes HBM cache lines. Partitioning KV caches into contiguous <strong>64-token blocks</strong> and dispatching top-16 block indices directly to FlashAttention-3 recovers <strong>94.2%</strong> RULER-256k accuracy at <strong>3.8×</strong> faster prefill.
+          </p>
+        </div>
+        <p>
+          Scaling transformer reasoning to 256k tokens exposes two failure modes in existing sparse baselines: static sliding windows drop distant retrieval anchors, while fine-grained token eviction fragments memory reads below warp tile width. SparseRoute keeps every routing decision aligned to hardware tensor-core tiles, pairing lightweight mean-max block landmarks with a single fused sparse attention kernel.
+        </p>
+      </section>
+
+      <!-- Section 2: Deterministic Dual-Theme --diag-* Inline SVG + Native MathML -->
+      <section id="architecture">
+        <div class="prose-col">
+          <h2>Block landmarks route queries in O(L/64) before touching full KV pages</h2>
+          <p>
+            Each 64-token KV page stores one compact landmark pair (mean + channel-max). For every incoming query tile, a lightweight dot-product router selects the top-<span class="math-chip">k</span> blocks plus the mandatory sink and local-window tiles, forwarding a coalesced block index list to the sparse FlashAttention kernel. Toggle <strong>☾ Obsidian</strong> in the top bar to watch this vector diagram invert natively with zero white-box patches.
+          </p>
+        </div>
+
+        <figure class="figure-stage breakout-wide" data-figure="1">
+          <div class="figure-viewport" data-wide-diagram="true">
+            <button type="button" class="figure-zoom-btn" data-figure-zoom aria-label="Expand Figure 1">Expand ⤢</button>
+            <div class="figure-artboard">
+              <svg data-diagram-root data-theme="editorial-parchment" data-theme-polarity="light" viewBox="0 0 1040 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SparseRoute block-selective attention architecture diagram">
+                <rect x="0" y="0" width="1040" height="404" rx="12" fill="var(--diag-bg)" data-diag-backdrop />
+                <defs>
+                  <marker id="sr-arr-muted" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+                    <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-ink-muted)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                  <marker id="sr-arr-terra" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+                    <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-accent-terracotta)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                  <marker id="sr-arr-blue" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+                    <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-accent-blue)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </marker>
+                </defs>
+
+                <!-- Quiet top rail kicker (no baked Figure N:) -->
+                <text x="28" y="28" font-family="var(--diag-font-mono)" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="var(--diag-ink-muted)">SPARSEROUTE DATAFLOW · CONTIGUOUS 64-TOKEN TILE ALIGNMENT</text>
+
+                <!-- Legend top right -->
+                <g transform="translate(650, 24)">
+                  <rect x="0" y="-6" width="12" height="8" rx="2" fill="var(--diag-accent-terracotta-soft)" stroke="var(--diag-accent-terracotta)" stroke-width="1.2" />
+                  <text x="18" y="1" font-family="var(--diag-font-sans)" font-size="11" fill="var(--diag-ink-muted)">Learned block router</text>
+                  <rect x="150" y="-6" width="12" height="8" rx="2" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1.2" />
+                  <text x="168" y="1" font-family="var(--diag-font-sans)" font-size="11" fill="var(--diag-ink-muted)">Coalesced HBM tile read</text>
+                </g>
+
+                <!-- Stage 1: Input Token Sequence -->
+                <g transform="translate(28, 66)">
+                  <rect width="196" height="154" rx="10" fill="var(--diag-surface-hi)" stroke="var(--diag-border)" stroke-width="1.1" />
+                  <text x="16" y="24" font-family="var(--diag-font-mono)" font-size="10" font-weight="600" letter-spacing="0.07em" fill="var(--diag-ink-muted)">01 · INPUT STREAM</text>
+                  <text x="16" y="50" font-family="var(--diag-font-display)" font-size="14.5" font-weight="600" fill="var(--diag-ink)">256k Context Tiles</text>
+                  <text x="16" y="70" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-muted)">Partitioned into B = 4,096</text>
+                  <text x="16" y="86" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-muted)">contiguous 64-token blocks</text>
+                  <!-- Mini tile strip -->
+                  <g transform="translate(16, 104)">
+                    <rect x="0" y="0" width="24" height="28" rx="4" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1" />
+                    <rect x="29" y="0" width="24" height="28" rx="4" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="1" />
+                    <rect x="58" y="0" width="24" height="28" rx="4" fill="var(--diag-accent-terracotta-soft)" stroke="var(--diag-accent-terracotta)" stroke-width="1" />
+                    <rect x="87" y="0" width="24" height="28" rx="4" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="1" />
+                    <rect x="116" y="0" width="24" height="28" rx="4" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="1" />
+                    <rect x="145" y="0" width="19" height="28" rx="4" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1" />
+                    <text x="12" y="18" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="9" fill="var(--diag-ink)">S0</text>
+                    <text x="70" y="18" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="9" fill="var(--diag-ink)">b<tspan dy="2" font-size="7.5">i</tspan></text>
+                    <text x="154" y="18" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="8.5" fill="var(--diag-ink)">W</text>
+                  </g>
+                </g>
+
+                <!-- Wire 1 -> 2 (symmetric 3px clearance) -->
+                <line x1="227" y1="143" x2="269" y2="143" stroke="var(--diag-ink-muted)" stroke-width="1.35" marker-end="url(#sr-arr-muted)" />
+
+                <!-- Stage 2: Landmark Pooling -->
+                <g transform="translate(272, 66)">
+                  <rect width="204" height="154" rx="10" fill="var(--diag-surface-hi)" stroke="var(--diag-border)" stroke-width="1.1" />
+                  <text x="16" y="24" font-family="var(--diag-font-mono)" font-size="10" font-weight="600" letter-spacing="0.07em" fill="var(--diag-ink-muted)">02 · LANDMARK POOL</text>
+                  <text x="16" y="50" font-family="var(--diag-font-display)" font-size="14.5" font-weight="600" fill="var(--diag-ink)">Mean + Max Keys</text>
+                  <text x="16" y="70" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-muted)">Per-block summary stored</text>
+                  <text x="16" y="86" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-muted)">in L2 SRAM (1.56% size)</text>
+                  <rect x="16" y="106" width="172" height="32" rx="6" fill="var(--diag-surface)" stroke="var(--diag-border-soft)" stroke-width="1" />
+                  <text x="102" y="126" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="11" fill="var(--diag-ink-body)">K̄<tspan dy="2.5" font-size="8">b</tspan><tspan dy="-2.5"> = [μ(K</tspan><tspan dy="2.5" font-size="8">b</tspan><tspan dy="-2.5">), max|K</tspan><tspan dy="2.5" font-size="8">b</tspan><tspan dy="-2.5">|]</tspan></text>
+                </g>
+
+                <!-- Wire 2 -> 3 (Terracotta spotlight) -->
+                <line x1="479" y1="143" x2="521" y2="143" stroke="var(--diag-accent-terracotta)" stroke-width="1.45" marker-end="url(#sr-arr-terra)" />
+
+                <!-- Stage 3: Dynamic Top-k Block Router (Single Spotlight Hue) -->
+                <g transform="translate(524, 66)">
+                  <rect width="234" height="154" rx="10" fill="var(--diag-accent-terracotta-soft)" stroke="var(--diag-accent-terracotta)" stroke-width="1.35" />
+                  <text x="16" y="24" font-family="var(--diag-font-mono)" font-size="10" font-weight="700" letter-spacing="0.07em" fill="var(--diag-accent-terracotta)">03 · DYNAMIC ROUTER (OURS)</text>
+                  <text x="16" y="50" font-family="var(--diag-font-display)" font-size="14.5" font-weight="600" fill="var(--diag-ink)">Top-k Block Selection</text>
+                  <text x="16" y="70" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-body)">Scores query tiles against K̄<tspan dy="2" font-size="8.5">b</tspan></text>
+                  <text x="16" y="86" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-body)">+ merges sink S0 &amp; local W</text>
+                  <foreignObject x="16" y="102" width="202" height="38">
+                    <div xmlns="http://www.w3.org/1999/xhtml" style="height:36px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--diag-bg);border:1px solid var(--diag-accent-terracotta);font-family:var(--diag-font-math);font-size:12.5px;color:var(--diag-ink);">
+                      <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mrow>
+                          <mi mathvariant="script">I</mi>
+                          <mo>=</mo>
+                          <msub><mi>TopK</mi><mrow><mi>k</mi><mo>=</mo><mn>16</mn></mrow></msub>
+                          <mo>(</mo>
+                          <mfrac>
+                            <mrow><mi>q</mi><mo>·</mo><msup><mover><mi>K</mi><mo>¯</mo></mover><mi>T</mi></msup></mrow>
+                            <msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt>
+                          </mfrac>
+                          <mo>)</mo>
+                        </mrow>
+                      </math>
+                    </div>
+                  </foreignObject>
+                </g>
+
+                <!-- Wire 3 -> 4 -->
+                <line x1="761" y1="143" x2="803" y2="143" stroke="var(--diag-accent-blue)" stroke-width="1.45" marker-end="url(#sr-arr-blue)" />
+
+                <!-- Stage 4: Fused Sparse FlashAttention Kernel -->
+                <g transform="translate(806, 66)">
+                  <rect width="206" height="154" rx="10" fill="var(--diag-accent-blue-soft)" stroke="var(--diag-accent-blue)" stroke-width="1.25" />
+                  <text x="16" y="24" font-family="var(--diag-font-mono)" font-size="10" font-weight="700" letter-spacing="0.07em" fill="var(--diag-accent-blue)">04 · FUSED KERNEL</text>
+                  <text x="16" y="50" font-family="var(--diag-font-display)" font-size="14.5" font-weight="600" fill="var(--diag-ink)">Sparse FlashAttn-3</text>
+                  <text x="16" y="70" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-body)">Reads only indexed pages</text>
+                  <text x="16" y="86" font-family="var(--diag-font-sans)" font-size="11.5" fill="var(--diag-ink-body)">at 100% warp coalescing</text>
+                  <rect x="16" y="106" width="174" height="32" rx="6" fill="var(--diag-bg)" stroke="var(--diag-accent-blue)" stroke-width="1" />
+                  <text x="103" y="126" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="11" font-weight="600" fill="var(--diag-ink)">3.8× prefill · −71% KV</text>
+                </g>
+
+                <!-- Shared Bottom Paged-KV HBM Rail (Zero Wire Spaghetti) -->
+                <line x1="126" y1="223" x2="126" y2="293" stroke="var(--diag-ink-muted)" stroke-width="1.25" marker-end="url(#sr-arr-muted)" />
+                <text x="138" y="262" font-family="var(--diag-font-mono)" font-size="10.5" fill="var(--diag-ink-muted)">append 64-tok pages</text>
+
+                <line x1="641" y1="223" x2="641" y2="293" stroke="var(--diag-accent-terracotta)" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#sr-arr-terra)" />
+                <text x="653" y="262" font-family="var(--diag-font-mono)" font-size="10.5" font-weight="600" fill="var(--diag-accent-terracotta)">block index list I</text>
+
+                <line x1="909" y1="293" x2="909" y2="223" stroke="var(--diag-accent-blue)" stroke-width="1.4" marker-end="url(#sr-arr-blue)" />
+                <text x="897" y="262" text-anchor="end" font-family="var(--diag-font-mono)" font-size="10.5" font-weight="600" fill="var(--diag-accent-blue)">gather 29% tiles</text>
+
+                <rect x="28" y="296" width="984" height="72" rx="10" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="1.1" />
+                <text x="48" y="325" font-family="var(--diag-font-display)" font-size="13.5" font-weight="600" fill="var(--diag-ink)">Shared Paged-KV HBM Pool (Zero Allocator Changes)</text>
+                <text x="48" y="348" font-family="var(--diag-font-mono)" font-size="11" fill="var(--diag-ink-muted)">Standard 64-token pages · Non-selected blocks stay untouched in HBM · Works drop-in with vLLM &amp; SGLang</text>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="figure-caption">
+            <span class="fig-tag">FIGURE 1</span>
+            <strong>Deterministic SparseRoute architecture rendered via locked <code>--diag-*</code> SVG + native MathML.</strong>
+            Unlike the blurry white-box raster graphic on the 2020 baseline page, every box, formula, and arrow remains infinitely sharp at any zoom and adapts natively when switching between Warm Editorial Parchment and Obsidian Systems Dark.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 3: Interactive Multi-View Benchmark Switcher -->
+      <section id="benchmarks">
+        <div class="prose-col">
+          <h2>SparseRoute matches dense 256k recall at 3.8× lower prefill latency</h2>
+          <p>
+            Switch between the sortable <strong>Table</strong> (with 95% confidence whiskers), interactive <strong>Pareto Frontier</strong>, and <strong>Bars</strong> views below. All results represent our synthetic 7B benchmark suite evaluated at 256k context on a single H100-80GB node.
+          </p>
+        </div>
+
+        <div class="bench-panel breakout-wide" data-benchmark>
+          <div class="bench-toolbar">
+            <div class="bench-title-group">
+              <div class="bench-title">256k Long-Context Retrieval &amp; Latency Evaluation</div>
+              <div class="bench-subtitle">Click column headers to sort · Hover Pareto points for exact latency &amp; recall</div>
+            </div>
+            <div class="bench-controls">
+              <div class="segmented-control" role="tablist" aria-label="Select visualization mode">
+                <button type="button" role="tab" aria-selected="true" data-view-btn="table">TABLE</button>
+                <button type="button" role="tab" aria-selected="false" data-view-btn="pareto">PARETO</button>
+                <button type="button" role="tab" aria-selected="false" data-view-btn="bars">BARS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-view" data-bench-view="table"></div>
+          <div class="bench-view" data-bench-view="pareto" hidden></div>
+          <div class="bench-view" data-bench-view="bars" hidden></div>
+
+          <script type="application/json">
+            {
+              "primaryMetric": "ruler",
+              "paretoX": "prefill",
+              "paretoXLabel": "256k Prefill Latency (s, lower is better)",
+              "paretoYLabel": "RULER-256k Score (%)",
+              "paretoXLowerBetter": true,
+              "columns": [
+                { "key": "model", "label": "Method" },
+                { "key": "ruler", "label": "RULER-256k", "numeric": true, "ciKey": "ci" },
+                { "key": "niah", "label": "NIAH-256k", "numeric": true, "unit": "%" },
+                { "key": "longbench", "label": "LongBench-v2", "numeric": true, "unit": "%" },
+                { "key": "prefill", "label": "Prefill (s)", "numeric": true, "lowerBetter": true, "unit": " s" },
+                { "key": "kv", "label": "KV Traffic", "numeric": true, "lowerBetter": true, "unit": "%", "decimals": 0 }
+              ],
+              "rows": [
+                { "model": "SparseRoute-7B (Ours)", "short": "SparseRoute", "ruler": 94.2, "ci": 0.6, "niah": 97.6, "longbench": 58.0, "prefill": 3.0, "kv": 29, "ours": true },
+                { "model": "Dense FlashAttn-3", "short": "Dense FA-3", "ruler": 94.8, "ci": 0.5, "niah": 98.1, "longbench": 58.4, "prefill": 11.4, "kv": 100 },
+                { "model": "Quest-TopK (token)", "short": "Quest-TopK", "ruler": 89.4, "ci": 1.1, "niah": 93.2, "longbench": 55.1, "prefill": 5.6, "kv": 36 },
+                { "model": "StreamingLLM", "short": "StreamingLLM", "ruler": 48.9, "ci": 1.8, "niah": 52.0, "longbench": 46.8, "prefill": 2.1, "kv": 16 },
+                { "model": "SlidingWindow-32k", "short": "Window-32k", "ruler": 41.2, "ci": 1.9, "niah": 34.5, "longbench": 44.1, "prefill": 1.9, "kv": 13 }
+              ]
+            }
+          </script>
+        </div>
+      </section>
+
+      <!-- Section 4: Collapsible Ablations & Traces -->
+      <section id="ablations" class="prose-col" data-drawer-group>
+        <h2>Block size 64 sits on the hardware-accuracy knee</h2>
+        <p>
+          Inspect the block-size ablation and failure-mode diagnostics without cluttering the primary narrative.
+        </p>
+        <div class="drawer-controls">
+          <button type="button" class="drawer-ctrl-btn" data-expand-all>Expand all</button>
+          <button type="button" class="drawer-ctrl-btn" data-collapse-all>Collapse all</button>
+        </div>
+        <div class="drawer-stack">
+          <details class="trace-drawer" open>
+            <summary>
+              <span class="trace-summary-left">
+                <span class="trace-status trace-status--pass">OPTIMAL</span>
+                <span>Block Size Ablation: 16 vs 32 vs 64 vs 128 tokens</span>
+              </span>
+              <span class="trace-meta">H100-80GB · BF16</span>
+            </summary>
+            <div class="trace-body">
+              <p>Blocks smaller than 64 tokens underutilize TMA bulk loads; blocks of 128 dilute landmark precision on multi-needle retrieval.</p>
+              <pre><code>block_size=16  -> RULER 94.5% | Prefill 5.2s | HBM Util 46%
+block_size=32  -> RULER 94.4% | Prefill 3.9s | HBM Util 69%
+block_size=64  -> RULER 94.2% | Prefill 3.0s | HBM Util 92%  [Selected]
+block_size=128 -> RULER 91.6% | Prefill 2.7s | HBM Util 95%</code></pre>
+            </div>
+          </details>
+          <details class="trace-drawer">
+            <summary>
+              <span class="trace-summary-left">
+                <span class="trace-status trace-status--fail">FAILURE MODE</span>
+                <span>Dense uniform-entropy lookup tables (&gt; 32 distinct needles)</span>
+              </span>
+              <span class="trace-meta">k=16 saturation</span>
+            </summary>
+            <div class="trace-body">
+              <p>When a single query must simultaneously aggregate values spread across more than 24 non-adjacent blocks (e.g., unsorted 64-key frequency counting), fixed <code>k=16</code> routing truncates recall by 6.4 points. Dynamically relaxing <code>k</code> to 32 on high-entropy router distributions recovers 5.8 of those points.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Section 5: Honest Limitations -->
+      <section id="limitations" class="prose-col">
+        <h2>Honest limitations</h2>
+        <ul class="editorial-list">
+          <li><strong>Short contexts (&lt; 16k tokens):</strong> Landmark scoring adds ~0.18 ms overhead per layer; we automatically fall back to dense FlashAttention-3 below 16k tokens.</li>
+          <li><strong>Extreme fan-out aggregation:</strong> Tasks requiring uniform attention over &gt; 40% of blocks simultaneously do not benefit from top-k sparsity.</li>
+          <li><strong>Synthetic demonstration note:</strong> SparseRoute is an original synthetic paper created exclusively to demonstrate the PaperMakeup Before/After transformation with zero third-party copyright overlap.</li>
+        </ul>
+      </section>
+
+      <!-- Section 6: Citation -->
+      <section id="citation" class="prose-col">
+        <h2>Citation &amp; one-click BibTeX</h2>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>BibTeX</span>
+            <button type="button" class="copy-btn" data-copy-target="#bib-sparseroute">Copy</button>
+          </div>
+          <pre><code id="bib-sparseroute">@article{chen2026sparseroute,
+  title   = {SparseRoute: Dynamic Block-Selective Attention for 256k Context},
+  author  = {Chen, Alex and Ramanathan, Priya and Lin, Junhao and Kovaleva, Elena and Okafor, Marcus},
+  journal = {PaperMakeup Synthetic Makeover Showcase},
+  year    = {2026}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div style="max-width:var(--page-max);margin-inline:auto;padding-inline:clamp(16px,3vw,36px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+      <span><strong>SparseRoute</strong> · PaperMakeup 2026 Makeover Showcase (100% Original Synthetic Demo)</span>
+      <span><a href="./before-nerfies.html">← Compare 2020 Nerfies Before</a> · <a href="../index.html">PaperMakeup Hub</a></span>
+    </div>
+  </footer>
+
+  <script src="./assets/project-page-components.js"></script>
+  <script>
+    (() => {
+      const PROFILES = {
+        '32k':  { speed: '1.6×', speedSub: '0.42 s vs 0.68 s dense', recall: '96.1%', kv: '−44%', ppl: '+0.03', blocks: '12 / 32 blocks kept (38%)', active: [0,1,4,5,8,11,12,13,14,15] },
+        '128k': { speed: '2.9×', speedSub: '1.38 s vs 4.02 s dense', recall: '95.0%', kv: '−63%', ppl: '+0.05', blocks: '16 / 48 blocks kept (33%)', active: [0,2,5,9,13,14,15] },
+        '256k': { speed: '3.8×', speedSub: '3.0 s vs 11.4 s dense',  recall: '94.2%', kv: '−71%', ppl: '+0.08', blocks: '16 / 64 blocks kept (25%)', active: [0,3,10,14,15] }
+      };
+      const host = document.getElementById('meterBlocks');
+      if (!host) return;
+      const cells = Array.from({ length: 16 }, () => {
+        const d = document.createElement('div');
+        d.className = 'meter-blk';
+        host.appendChild(d);
+        return d;
+      });
+      const apply = (k) => {
+        const p = PROFILES[k] || PROFILES['256k'];
+        document.getElementById('kf-speed').textContent = p.speed;
+        document.getElementById('kf-speed-sub').textContent = p.speedSub;
+        document.getElementById('kf-recall').textContent = p.recall;
+        document.getElementById('kf-kv').textContent = p.kv;
+        document.getElementById('kf-ppl').textContent = p.ppl;
+        document.getElementById('kf-ctx-lbl').textContent = k;
+        document.getElementById('kf-blocks-lbl').textContent = p.blocks;
+        cells.forEach((c, idx) => c.classList.toggle('is-active', p.active.includes(idx)));
+      };
+      document.querySelectorAll('[data-ctx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-ctx]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          apply(btn.getAttribute('data-ctx'));
+        });
+      });
+      apply('256k');
+    })();
+  </script>
+</body>
+</html>

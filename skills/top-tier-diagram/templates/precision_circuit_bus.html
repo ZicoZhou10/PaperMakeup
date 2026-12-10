@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Template: Precision Signal-Bus Circuit</title>
+  <style>
+    :root {
+      /* Standardized Web-Embedding Diagram Tokens — Precision Signal Circuit (polarity: light) */
+      --diag-bg: #FAFAFA;
+      --diag-surface: #FFFFFF;
+      --diag-ink: #282828;
+      --diag-ink-muted: #504945;
+      --diag-border: #C9C9C9;
+      --diag-border-group: #D8D8D8;
+      --diag-accent-bf16: #0E9972;   --diag-accent-bf16-soft: #E2F3EE;
+      --diag-accent-nvfp4: #0387E7;  --diag-accent-nvfp4-soft: #D9EDFB;
+      --diag-accent-fp32: #0155BF;   --diag-accent-fp32-soft: #E0EBF7;
+      --diag-accent-mxfp8: #EF402C;  --diag-accent-mxfp8-soft: #FDE6E4;
+      --diag-font-sans: "Helvetica Neue", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --diag-font-mono: "Cascadia Code", "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--diag-bg); font-family: var(--diag-font-sans); color: var(--diag-ink); }
+    .stage { width: 1080px; background: var(--diag-bg); padding: 24px 28px; }
+    .box { stroke: var(--diag-border); stroke-width: 0.85; rx: 11; }
+    .box-op { fill: var(--diag-surface); }
+    .box-bf16 { fill: var(--diag-accent-bf16-soft); stroke: none; }
+    .box-nvfp4 { fill: var(--diag-accent-nvfp4-soft); stroke: none; }
+    .box-fp32 { fill: var(--diag-accent-fp32-soft); stroke: none; }
+    .box-mxfp8 { fill: var(--diag-accent-mxfp8-soft); stroke: none; }
+    .group { fill: none; stroke: var(--diag-border-group); stroke-width: 0.9; stroke-dasharray: 4 3; rx: 16; }
+    .wire { fill: none; stroke-width: 1.7; stroke-linejoin: round; }
+    .w-bf16 { stroke: var(--diag-accent-bf16); }
+    .w-nvfp4 { stroke: var(--diag-accent-nvfp4); stroke-dasharray: 0.5 4.5; stroke-linecap: round; }
+    .w-fp32 { stroke: var(--diag-accent-fp32); stroke-dasharray: 8 4; }
+    .w-mxfp8 { stroke: var(--diag-accent-mxfp8); stroke-dasharray: 12 4 2 4; }
+    .t-main { font-size: 13.5px; font-weight: 600; fill: var(--diag-ink); text-anchor: middle; }
+    .t-sub { font-size: 11px; fill: var(--diag-ink-muted); text-anchor: middle; }
+    .t-edge { font-size: 11px; fill: var(--diag-ink-muted); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-diagram-root data-theme="precision-circuit" data-theme-polarity="light">
+    <svg viewBox="0 0 1024 316" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="m-bf16" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0E9972" /></marker>
+        <marker id="m-nvfp4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0387E7" /></marker>
+        <marker id="m-fp32" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0155BF" /></marker>
+        <marker id="m-mxfp8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#EF402C" /></marker>
+      </defs>
+
+      <!-- 208px column pitch: x = 44, 252, 460, 668 -->
+      <rect x="656" y="128" width="184" height="120" rx="16" class="group" />
+
+      <rect x="44" y="44" width="160" height="56" rx="11" class="box box-bf16" />
+      <text x="124" y="68" class="t-main">BF16</text>
+      <text x="124" y="86" class="t-sub">Input Tensor</text>
+
+      <rect x="252" y="44" width="160" height="56" rx="11" class="box box-op" />
+      <text x="332" y="68" class="t-sub">Quantize to</text>
+      <text x="332" y="86" class="t-main">NVFP4 Block</text>
+
+      <rect x="460" y="44" width="160" height="56" rx="11" class="box box-nvfp4" />
+      <text x="540" y="68" class="t-sub">COMPUTE</text>
+      <text x="540" y="86" class="t-main">NVFP4 GEMM</text>
+
+      <rect x="460" y="160" width="160" height="56" rx="11" class="box box-fp32" />
+      <text x="540" y="184" class="t-main">FP32 Master</text>
+      <text x="540" y="202" class="t-sub">Weights</text>
+
+      <rect x="668" y="142" width="160" height="42" rx="11" class="box box-op" />
+      <text x="748" y="167" class="t-main">Dequantize</text>
+
+      <rect x="668" y="196" width="160" height="42" rx="11" class="box box-mxfp8" />
+      <text x="748" y="221" class="t-main">MXFP8 Backward</text>
+
+      <!-- Redundant Color+Dasharray Precision Wires + 10px Q-elbows + T-dot + A6,6 Semicircular Hop Bridge -->
+      <line x1="204" y1="72" x2="252" y2="72" class="wire w-bf16" marker-end="url(#m-bf16)" />
+      <line x1="412" y1="72" x2="460" y2="72" class="wire w-nvfp4" marker-end="url(#m-nvfp4)" />
+      <circle cx="436" cy="72" r="2.6" fill="#0387E7" />
+      <line x1="620" y1="72" x2="984" y2="72" class="wire w-bf16" marker-end="url(#m-bf16)" />
+      <line x1="540" y1="160" x2="540" y2="100" class="wire w-fp32" marker-end="url(#m-fp32)" />
+      <path d="M 436,72 L 436,24 Q 436,14 446,14 L 738,14 Q 748,14 748,24 L 748,66 A 6,6 0 0 1 748,78 L 748,142" class="wire w-nvfp4" marker-end="url(#m-nvfp4)" />
+      <line x1="748" y1="184" x2="748" y2="196" class="wire w-mxfp8" marker-end="url(#m-mxfp8)" />
+
+      <!-- Compact Precision Legend -->
+      <g transform="translate(44, 286)">
+        <line x1="0" y1="0" x2="28" y2="0" class="wire w-bf16" /><text x="36" y="4" class="t-edge">BF16 (solid)</text>
+        <line x1="150" y1="0" x2="178" y2="0" class="wire w-nvfp4" /><text x="186" y="4" class="t-edge">NVFP4 (dotted)</text>
+        <line x1="316" y1="0" x2="344" y2="0" class="wire w-fp32" /><text x="352" y="4" class="t-edge">FP32 (dashed)</text>
+        <line x1="474" y1="0" x2="502" y2="0" class="wire w-mxfp8" /><text x="510" y="4" class="t-edge">MXFP8 (dash-dot)</text>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

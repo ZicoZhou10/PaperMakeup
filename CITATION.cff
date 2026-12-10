@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If PaperMakeup helps you build your research project page or architecture diagrams, you can cite it using the metadata below."
+type: software
+title: "PaperMakeup: Post-Nerfies AI Project Pages & Deterministic SVG/MathML Diagrams for Coding Agents"
+version: 1.0.0
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/ZicoZhou10/PaperMakeup"
+url: "https://zicozhou10.github.io/PaperMakeup/"
+abstract: >-
+  PaperMakeup is a zero-dependency, agent-native dual-skill suite (top-tier-project-page and
+  top-tier-diagram v2) calibrated to an empirical late-2026 Chrome CDP audit of 24 frontier AI
+  project pages and 35 architecture diagrams. It pairs 4 Post-Nerfies starter archetypes and
+  7 vanilla JS interactive components with complexity-tiered deterministic HTML5/SVG/MathML
+  diagramming across 54 locked CSS tokens and executable Chrome CDP QA gates.
+keywords:
+  - ai-research
+  - project-page
+  - scientific-diagrams
+  - coding-agent-skills
+  - svg
+  - mathml
+  - chrome-devtools-protocol
+authors:
+  - name: "PaperMakeup Contributors"

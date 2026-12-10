@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian-systems-dark" data-default-theme="obsidian-systems-dark" data-alt-theme="academic-crisp" data-theme-polarity="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Horizon-24: Persistent World Simulation — Cinema Visual Showcase Template</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310120F' stroke='%233B4539'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237FEE64'/%3E%3C/svg%3E" />
+  <meta name="description" content="Archetype A2 starter template: Obsidian Systems Dark cinema HUD hero, before/after comparison slider, scenario-synced multi-panel gallery, and locked --diag-* dark SVG architecture." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Horizon-24: Persistent World Simulation at 24 Hz" />
+  <meta property="og:description" content="Persistent spatial keyframe memory locks 3D layout geometry across 120-second interactive camera and robot action rollouts without drift." />
+  <meta property="og:image" content="../media/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Horizon-24: Persistent World Simulation at 24 Hz" />
+  <meta name="twitter:description" content="Cinema visual showcase starter template built with PaperMakeup." />
+  <meta name="twitter:image" content="../media/og-card.png" />
+  <link rel="stylesheet" href="./assets/project-page-core.css" />
+  <style>
+    /* Archetype A2 Cinema HUD Styles (NVIDIA Long-WAM / Apple HALO / Runway GWM aesthetic) */
+    .cinema-hero {
+      position: relative;
+      min-height: min(84vh, 760px);
+      background: #0B0D0B;
+      border-bottom: 1px solid var(--page-border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cinema-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Protective vignette ensuring >= 12:1 text contrast over dynamic footage */
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(11, 13, 11, 0.72) 0%, rgba(11, 13, 11, 0.14) 34%, rgba(11, 13, 11, 0.25) 60%, rgba(11, 13, 11, 0.90) 100%);
+      pointer-events: none;
+    }
+
+    /* Viewfinder Corner Reticles */
+    .hud-reticle {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(227, 229, 225, 0.35);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hud-reticle--tl { top: 18px; left: 18px; border-width: 1px 0 0 1px; }
+    .hud-reticle--tr { top: 18px; right: 18px; border-width: 1px 1px 0 0; }
+    .hud-reticle--bl { bottom: 18px; left: 18px; border-width: 0 0 1px 1px; }
+    .hud-reticle--br { bottom: 18px; right: 18px; border-width: 0 1px 1px 0; }
+
+    .cinema-hud-top,
+    .cinema-hud-bottom {
+      position: relative;
+      z-index: 4;
+      max-width: var(--page-max);
+      width: 100%;
+      margin-inline: auto;
+      padding: 24px clamp(20px, 3.5vw, 44px);
+    }
+
+    .cinema-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 5px 11px;
+      border-radius: var(--radius-xs);
+      background: rgba(16, 18, 15, 0.76);
+      border: 1px solid rgba(227, 229, 225, 0.18);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: #E3E5E1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7FEE64;
+      box-shadow: 0 0 8px rgba(127, 238, 100, 0.7);
+    }
+
+    .cinema-hud-bottom {
+      padding-bottom: clamp(28px, 4vw, 46px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) auto;
+      gap: 1.5rem;
+      align-items: end;
+    }
+
+    @media (max-width: 860px) {
+      .cinema-hud-bottom {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .cinema-hero h1 {
+      font-size: var(--text-h1-showcase);
+      line-height: 1.03;
+      letter-spacing: -0.036em;
+      font-weight: 700;
+      color: #F4F6F2;
+      max-width: 19ch;
+    }
+
+    .cinema-lead {
+      margin: 0.85rem 0 0;
+      max-width: 54ch;
+      font-size: var(--text-lead);
+      line-height: 1.48;
+      color: #CFD4CE;
+    }
+
+    .cinema-hero .action-btn {
+      background: rgba(21, 26, 21, 0.82);
+      border-color: rgba(227, 229, 225, 0.28);
+      color: #F4F6F2;
+    }
+
+    .cinema-hero .action-btn--accent {
+      background: #7FEE64;
+      border-color: #7FEE64;
+      color: #10120F;
+      font-weight: 650;
+    }
+
+    .hud-cam-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: flex-end;
+    }
+
+    .hud-ctrl-btn {
+      border: 1px solid rgba(227, 229, 225, 0.24);
+      background: rgba(16, 18, 15, 0.78);
+      color: #E3E5E1;
+      border-radius: var(--radius-xs);
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      cursor: pointer;
+    }
+
+    .hud-ctrl-btn[aria-pressed="true"] {
+      border-color: #7FEE64;
+      color: #7FEE64;
+      background: rgba(38, 55, 39, 0.86);
+    }
+
+    /* Scenario Multi-Tile Showcase Grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .showcase-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .media-tile {
+      position: relative;
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--page-surface);
+    }
+
+    .media-tile-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0F1310;
+    }
+
+    .media-tile-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tile-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      background: rgba(16, 18, 15, 0.82);
+      border: 1px solid rgba(227, 229, 225, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #E3E5E1;
+    }
+
+    .tile-badge--lime {
+      color: #7FEE64;
+      border-color: rgba(127, 238, 100, 0.35);
+    }
+
+    .media-tile-caption {
+      padding: 0.72rem 0.9rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--page-ink-muted);
+      border-top: 1px solid var(--page-border);
+    }
+
+    .media-tile-caption strong {
+      color: var(--page-ink);
+    }
+
+    .scenario-prompt-bar {
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-sm);
+      background: var(--page-surface);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--page-ink-body);
+      margin-bottom: 1rem;
+    }
+
+    .scenario-prompt-bar strong {
+      color: var(--page-accent);
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar (56px, <= 6 links) -->
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>HORIZON-24 // SHOWCASE A2</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <a href="#compare">Compare</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#architecture" class="hide-mobile">Architecture</a>
+        <a href="#eval" class="hide-mobile">Metrics</a>
+        <a href="#citation">Cite</a>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Switch theme">☀ Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Viewfinder HUD Cinema Hero (Skeleton III) -->
+  <section id="top" class="cinema-hero" aria-label="Interactive live world simulation hero">
+    <!--
+      DROP-IN REAL FOOTAGE HOOK:
+      Replace <canvas id="cinema-sim-canvas"> with self-hosted video when MP4 assets are ready:
+      <video class="cinema-canvas" autoplay muted loop playsinline poster="./media/hero_poster.webp" style="object-fit:cover;">
+        <source src="./media/hero_rollout_1080p.mp4" type="video/mp4" />
+      </video>
+    -->
+    <canvas id="cinema-sim-canvas" class="cinema-canvas" aria-label="Real-time 3D perspective world-model rollout preview"></canvas>
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="hud-reticle hud-reticle--tl" aria-hidden="true"></div>
+    <div class="hud-reticle hud-reticle--tr" aria-hidden="true"></div>
+    <div class="hud-reticle hud-reticle--bl" aria-hidden="true"></div>
+    <div class="hud-reticle hud-reticle--br" aria-hidden="true"></div>
+
+    <div class="cinema-hud-top">
+      <div class="hud-pill"><span class="hud-dot" aria-hidden="true"></span><span>SIMULATED LIVE · UNCUT 1× · 24.0 FPS</span></div>
+      <div class="hud-pill" id="hud-clock">T+00:06.20 · CHUNK 41.2 ms · TEMPLATE PREVIEW</div>
+    </div>
+
+    <div class="cinema-hud-bottom">
+      <div>
+        <div class="eyebrow" style="color:#A8ABA6; margin-bottom:0.6rem;">WORLD MODEL MILESTONE · DECEMBER 2026</div>
+        <h1>Remember the scene. Imagine ahead. Act at 24&nbsp;Hz.</h1>
+        <p class="cinema-lead">
+          Persistent spatial keyframe memory locks 3D layout geometry across 120-second interactive camera and robot action rollouts without drift.
+        </p>
+        <div class="action-bar">
+          <a class="action-btn action-btn--accent" href="#compare">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v11M3 8h10"/></svg>
+            <span>Compare Rollouts</span>
+          </a>
+          <a class="action-btn" href="#architecture">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5 7h6M5 10h4"/></svg>
+            <span>Architecture</span>
+          </a>
+          <a class="action-btn" href="#citation">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hud-cam-controls" aria-label="Hero camera telemetry mode">
+        <button type="button" class="hud-ctrl-btn" data-cam-mode="orbit" aria-pressed="true">Ego Orbit</button>
+        <button type="button" class="hud-ctrl-btn" data-cam-mode="action" aria-pressed="false">Action Trail</button>
+        <button type="button" class="hud-ctrl-btn" data-cam-mode="depth" aria-pressed="false">Depth Lattice</button>
+        <button type="button" class="hud-ctrl-btn" id="hud-pause-btn" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content: Centered 3-Track Breakout Grid (700px Prose / 1140px Wide Media) -->
+  <main class="page-shell" style="padding-top:2.5rem;">
+    <section id="overview">
+      <h2 style="margin-top:0;">Consistent 3D scene memory without resetting every 8 seconds</h2>
+      <p>
+        Autoregressive video world models excel over short clips but hallucinate wall layouts, lighting, and object permanence once the camera pans away and returns. We introduce a lightweight spatial keyframe ring buffer that anchors diffusion denoising to geometric anchor frames at 24 frames per second on a single GPU.
+      </p>
+      <p>
+        Every figure and metric on this page serves as realistic milestone placeholder content for Archetype A2 (<code>obsidian-systems-dark</code>), pairing dark obsidian elevation with high-contrast telemetry controls and seamless light-mode switching.
+      </p>
+    </section>
+
+    <div class="kpi-grid breakout-wide">
+      <div class="kpi-card">
+        <div class="kpi-value">24.0 Hz</div>
+        <div class="kpi-label">Interactive Rollout</div>
+        <div class="kpi-note">720p streaming on 1×RTX 5090</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">120 s</div>
+        <div class="kpi-label">Loop-Closure Horizon</div>
+        <div class="kpi-note">Object persistence after 360° revisit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">41.2 ms</div>
+        <div class="kpi-label">Action Latency</div>
+        <div class="kpi-note">End-to-end keyboard/policy response</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0.914</div>
+        <div class="kpi-label">Revisit SSIM</div>
+        <div class="kpi-note">+0.23 vs sliding-window baseline</div>
+      </div>
+    </div>
+
+    <!-- Interactive Before/After Comparison Slider -->
+    <section id="compare">
+      <h2>Spatial memory eliminates geometry drift after 360° camera revisit</h2>
+      <p>
+        Drag the vertical divider or press Left/Right arrow keys on the handle to compare a standard sliding-window generator (left, losing doorway alignment and object positions at T+45s) against our persistent spatial memory policy (right).
+      </p>
+    </section>
+
+    <div class="breakout-wide" style="margin:1.25rem 0 2.5rem;">
+      <div class="compare-widget" data-compare-slider data-initial="50">
+        <div class="compare-stage">
+          <!-- BEFORE Layer: Drifted Sliding-Window Baseline -->
+          <div class="compare-layer compare-layer--before">
+            <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Baseline single-window rollout showing drifted geometry at T+45s">
+              <rect width="960" height="540" fill="#18191B" />
+              <!-- Subtle warm drift haze -->
+              <rect x="0" y="0" width="960" height="310" fill="#212026" />
+              <polygon points="0,310 960,310 960,540 0,540" fill="#161519" />
+              <!-- Drifted warped perspective grid -->
+              <g stroke="#4B4658" stroke-width="1.2" opacity="0.65">
+                <line x1="80" y1="310" x2="-60" y2="540" />
+                <line x1="280" y1="310" x2="150" y2="540" />
+                <line x1="510" y1="310" x2="490" y2="540" />
+                <line x1="720" y1="310" x2="860" y2="540" />
+                <line x1="0" y1="370" x2="960" y2="386" />
+                <line x1="0" y1="450" x2="960" y2="474" />
+              </g>
+              <!-- Skewed / Ghosted corridor and missing anchor box -->
+              <polygon points="295,112 652,134 624,330 322,312" fill="#2B2632" stroke="#8C6E85" stroke-width="2" stroke-dasharray="7 5" />
+              <rect x="428" y="218" width="108" height="94" rx="4" fill="#3B2B35" stroke="#C29BFC" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(-4 482 265)" />
+              <text x="386" y="176" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#C29BFC">DRIFTED WALL (−11°)</text>
+              <circle cx="242" cy="366" r="24" fill="#32283A" stroke="#C29BFC" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="242" y="408" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" fill="#A8ABA6">Target Ghosted</text>
+              <text x="40" y="504" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#C29BFC">REVISIT ERROR: 1.42 m · SSIM 0.684</text>
+            </svg>
+          </div>
+          <!-- AFTER Layer: Horizon-24 Memory-Locked Rollout -->
+          <div class="compare-layer compare-layer--after">
+            <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ours persistent spatial memory rollout with locked 3D alignment at T+45s">
+              <rect width="960" height="540" fill="#101411" />
+              <rect x="0" y="0" width="960" height="310" fill="#141C16" />
+              <polygon points="0,310 960,310 960,540 0,540" fill="#0D120E" />
+              <!-- Crisp locked perspective grid -->
+              <g stroke="#2F4635" stroke-width="1.2">
+                <line x1="120" y1="310" x2="-40" y2="540" />
+                <line x1="300" y1="310" x2="180" y2="540" />
+                <line x1="480" y1="310" x2="480" y2="540" />
+                <line x1="660" y1="310" x2="780" y2="540" />
+                <line x1="840" y1="310" x2="1000" y2="540" />
+                <line x1="0" y1="365" x2="960" y2="365" />
+                <line x1="0" y1="445" x2="960" y2="445" />
+              </g>
+              <!-- Crisp locked corridor & anchored target -->
+              <rect x="310" y="118" width="340" height="192" rx="4" fill="#18241C" stroke="#7FEE64" stroke-width="2" />
+              <rect x="430" y="212" width="100" height="98" rx="4" fill="#203224" stroke="#40C6ED" stroke-width="2" />
+              <text x="582" y="176" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600" fill="#7FEE64">ANCHOR LOCKED (0.0°)</text>
+              <path d="M 480,530 C 480,450 510,410 568,365 C 618,325 636,285 628,248" fill="none" stroke="#7FEE64" stroke-width="3" />
+              <circle cx="628" cy="248" r="6" fill="#7FEE64" />
+              <circle cx="718" cy="366" r="24" fill="#182A24" stroke="#40C6ED" stroke-width="2" />
+              <text x="718" y="408" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" fill="#40C6ED">Keyframe Anchor #14</text>
+              <text x="640" y="504" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#7FEE64">REVISIT ERROR: 0.04 m · SSIM 0.914</text>
+            </svg>
+          </div>
+          <span class="compare-badge compare-badge--before">Sliding Window (T+45s)</span>
+          <span class="compare-badge compare-badge--after">Horizon-24 Memory (Ours · T+45s)</span>
+          <div class="compare-divider">
+            <button type="button" class="compare-handle" role="slider" aria-label="Comparison divider position" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 5L2.5 9 6 13M12 5l3.5 4-3.5 4"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="compare-footer">
+          <span>Drag divider or use ← / → keys · Split: <strong data-compare-readout>50% / 50%</strong></span>
+          <div class="compare-presets">
+            <button type="button" data-compare-preset="20">20%</button>
+            <button type="button" data-compare-preset="50">50%</button>
+            <button type="button" data-compare-preset="80">80%</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario-Synced Multi-Panel Showcase Grid -->
+    <section id="scenarios">
+      <h2>Zero-shot rollouts across manipulation, driving, and deformable physics</h2>
+      <p>
+        Select an evaluation domain below to inspect synchronized multi-camera policy rollouts. In production, swap each tile's SVG stub for <code>&lt;video preload="none" poster="thumb.webp" muted loop playsinline&gt;</code>; the bundled IntersectionObserver automatically plays visible clips and pauses offscreen grids.
+      </p>
+    </section>
+
+    <div class="breakout-wide" data-scenario-group style="margin:1.25rem 0 2.5rem;">
+      <div class="scenario-tabs" role="tablist" aria-label="Select simulation scenario">
+        <button type="button" class="scenario-tab" role="tab" aria-selected="true" data-scenario-tab="manip">01 · Dexterous Kitchen</button>
+        <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario-tab="drive">02 · Urban Driving</button>
+        <button type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario-tab="cloth">03 · Deformable Cloth</button>
+      </div>
+
+      <!-- Scenario 1 -->
+      <div class="scenario-panel" data-scenario-panel="manip">
+        <div class="scenario-prompt-bar"><strong>PROMPT:</strong> "Open the upper cabinet, retrieve the ceramic mug, close the door, and place the mug beside the kettle."</div>
+        <div class="showcase-grid">
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#131915"/><rect x="42" y="28" width="120" height="84" rx="4" fill="#1D2720" stroke="#3B4539"/><rect x="190" y="28" width="128" height="84" rx="4" fill="#1D2720" stroke="#7FEE64" stroke-dasharray="4 3"/><path d="M 80,196 Q 150,140 232,96" fill="none" stroke="#7FEE64" stroke-width="2.5"/><circle cx="232" cy="96" r="6" fill="#7FEE64"/><rect x="30" y="160" width="300" height="44" rx="4" fill="#1A1F1B" stroke="#2C342B"/></svg>
+              <span class="tile-badge tile-badge--lime">Wrist Cam · T+04.2s</span>
+            </div>
+            <div class="media-tile-caption"><strong>Grasp Alignment.</strong> Hinged cabinet door stays rigid in spatial cache during occlusion.</div>
+          </div>
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#12181A"/><rect x="64" y="54" width="232" height="120" rx="6" fill="#182226" stroke="#40C6ED" stroke-width="1.2"/><circle cx="144" cy="116" r="22" fill="#203238" stroke="#40C6ED"/><circle cx="222" cy="122" r="16" fill="#263727" stroke="#7FEE64"/><path d="M 166,116 L 204,122" stroke="#7FEE64" stroke-width="2" stroke-dasharray="4 3"/></svg>
+              <span class="tile-badge">Overhead Cam · T+09.8s</span>
+            </div>
+            <div class="media-tile-caption"><strong>Object Permanence.</strong> Kettle remains fixed while wrist retrieves mug out of frame.</div>
+          </div>
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#141714"/><path d="M 30,175 L 110,128 L 195,142 L 285,84 L 330,92" fill="none" stroke="#40C6ED" stroke-width="2.2"/><path d="M 30,175 L 110,134 L 195,148 L 285,90 L 330,96" fill="none" stroke="#7FEE64" stroke-width="2"/><text x="26" y="42" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#A8ABA6">6-DoF End-Effector Delta: 1.8 mm</text></svg>
+              <span class="tile-badge">Action Telemetry · 1×</span>
+            </div>
+            <div class="media-tile-caption"><strong>Closed-Loop Policy.</strong> Real-time trajectory overlay tracks predicted contact force.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 2 -->
+      <div class="scenario-panel" data-scenario-panel="drive" hidden>
+        <div class="scenario-prompt-bar"><strong>PROMPT:</strong> "Wet dusk intersection, unprotected left turn yielding to two oncoming cyclists, 40-second continuous ego rollout."</div>
+        <div class="showcase-grid">
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#101518"/><polygon points="120,90 240,90 340,225 20,225" fill="#182126" stroke="#3B4539"/><path d="M 180,220 Q 175,155 110,108" fill="none" stroke="#7FEE64" stroke-width="3"/><rect x="198" y="106" width="38" height="26" rx="3" fill="#263727" stroke="#40C6ED"/></svg>
+              <span class="tile-badge tile-badge--lime">Front Wide · 24 fps</span>
+            </div>
+            <div class="media-tile-caption"><strong>Ego Yielding Path.</strong> Wet asphalt reflections stay temporally coherent under turn yaw.</div>
+          </div>
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#111613"/><circle cx="180" cy="115" r="76" fill="none" stroke="#2C342B" stroke-width="1.2"/><circle cx="180" cy="115" r="44" fill="none" stroke="#3B4539" stroke-width="1"/><rect x="168" y="96" width="24" height="38" rx="4" fill="#263727" stroke="#7FEE64"/><circle cx="130" cy="84" r="6" fill="#40C6ED"/><circle cx="232" cy="140" r="6" fill="#F5A623"/></svg>
+              <span class="tile-badge">BEV Anchor Map</span>
+            </div>
+            <div class="media-tile-caption"><strong>Multi-Agent Consistency.</strong> Cyclist tracks remain locked in bird's-eye spatial memory.</div>
+          </div>
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#14161A"/><rect x="44" y="46" width="272" height="132" rx="6" fill="#1A1F26" stroke="#40C6ED" stroke-dasharray="5 3"/><text x="180" y="118" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="12" fill="#7FEE64">COLLISION RATE: 0.0% · 40s</text></svg>
+              <span class="tile-badge">Safety Verifier</span>
+            </div>
+            <div class="media-tile-caption"><strong>Zero Ghost Obstacles.</strong> No lane-line disappearance across dusk exposure transitions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario 3 -->
+      <div class="scenario-panel" data-scenario-panel="cloth" hidden>
+        <div class="scenario-prompt-bar"><strong>PROMPT:</strong> "Bimanual folding of a linen towel along two orthogonal creases with interactive user tug perturbation."</div>
+        <div class="showcase-grid">
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#141816"/><path d="M 70,156 Q 180,82 290,150 Q 210,185 70,156 Z" fill="#22302A" stroke="#7FEE64" stroke-width="1.8"/><path d="M 110,132 Q 180,104 252,130" fill="none" stroke="#40C6ED" stroke-width="1.4" stroke-dasharray="3 3"/></svg>
+              <span class="tile-badge tile-badge--lime">Fold Stage 1 · Uncut</span>
+            </div>
+            <div class="media-tile-caption"><strong>Crease Conservation.</strong> Surface weave texture tracks mesh stretch accurately.</div>
+          </div>
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#141816"/><rect x="108" y="68" width="144" height="92" rx="6" fill="#1D2B24" stroke="#40C6ED" stroke-width="1.6"/><line x1="180" y1="68" x2="180" y2="160" stroke="#7FEE64" stroke-width="1.6" stroke-dasharray="4 3"/></svg>
+              <span class="tile-badge">Fold Stage 2 · 1×</span>
+            </div>
+            <div class="media-tile-caption"><strong>Contact Self-Occlusion.</strong> Folded edge respects physical thickness without interpenetration.</div>
+          </div>
+          <div class="media-tile">
+            <div class="media-tile-stage">
+              <svg viewBox="0 0 360 225"><rect width="360" height="225" fill="#151714"/><text x="180" y="106" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="13" fill="#7FEE64">MESH AREA DRIFT: 1.4%</text><text x="180" y="132" text-anchor="middle" font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#A8ABA6">vs 18.7% baseline diffusion</text></svg>
+              <span class="tile-badge">Physics Audit</span>
+            </div>
+            <div class="media-tile-caption"><strong>Area Preservation.</strong> Eliminates classic video-model cloth shrinking over long folds.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contract-Compliant Dark-Mode Embedded --diag-* SVG Architecture Diagram -->
+    <section id="architecture">
+      <h2>Asynchronous spatial cache decouples rendering from action planning</h2>
+      <p>
+        We separate world-model execution into a fast 24 Hz causal video decoder and an asynchronous keyframe spatial anchor bank. When camera pose revisits a previously observed frustum, top-k anchor latents are injected via zero-overhead cross-attention without halting streaming frame output.
+      </p>
+    </section>
+
+    <figure class="figure-stage breakout-wide" data-figure="2">
+      <div class="figure-viewport" data-wide-diagram="true">
+        <button type="button" class="figure-zoom-btn" data-figure-zoom aria-label="Expand Figure 2 full screen">Expand ⤢</button>
+        <div class="figure-artboard">
+          <svg viewBox="0 0 1064 336" width="1064" height="336" data-diagram-root data-theme="obsidian-systems-dark" data-theme-polarity="dark" role="img" aria-label="Asynchronous spatial keyframe cache and 24 Hz streaming world-model architecture" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="obs-chev-cyan" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+              <marker id="obs-chev-green" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-accent-green)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+              <marker id="obs-chev-muted" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto">
+                <path d="M1.2,1.2 L6.5,4 L1.2,6.8" fill="none" stroke="var(--diag-ink-muted)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="1064" height="336" rx="10" fill="var(--diag-bg)" data-diag-backdrop />
+
+            <!-- Left Column: Action & Pose Ingress -->
+            <rect x="12" y="84" width="218" height="168" rx="10" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+            <rect x="28" y="100" width="126" height="24" rx="4" fill="var(--diag-pill-cyan)" />
+            <text x="38" y="116" font-family="var(--diag-font-mono)" font-size="11" font-weight="600" fill="var(--diag-accent-cyan)">Action Ingress</text>
+            <circle cx="202" cy="112" r="11" fill="var(--diag-step-bg)" />
+            <text x="202" y="116" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="11" fill="var(--diag-ink)">1</text>
+            <text x="28" y="158" font-family="var(--diag-font-sans)" font-size="16" font-weight="600" fill="var(--diag-ink)">Pose + Policy</text>
+            <text x="28" y="184" font-family="var(--diag-font-mono)" font-size="10.8" fill="var(--diag-ink-muted)">6-DoF SE(3) delta</text>
+            <text x="28" y="202" font-family="var(--diag-font-mono)" font-size="10.8" fill="var(--diag-ink-muted)">chunk = 4 frames</text>
+
+            <!-- Center Cluster: Dual-Stream World Engine -->
+            <rect x="306" y="18" width="452" height="266" rx="10" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="1" />
+            <text x="326" y="45" font-family="var(--diag-font-mono)" font-size="12.5" font-weight="600" fill="var(--diag-accent-green)">Streaming World Engine (1×GPU)</text>
+            <circle cx="730" cy="40" r="11" fill="var(--diag-step-bg)" />
+            <text x="730" y="44" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="11" fill="var(--diag-ink)">2</text>
+
+            <!-- Upper lane: Fast Causal DiT -->
+            <g transform="translate(326, 66)">
+              <rect width="412" height="86" rx="9" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+              <rect x="14" y="14" width="142" height="24" rx="4" fill="var(--diag-pill-green)" />
+              <text x="24" y="30" font-family="var(--diag-font-mono)" font-size="11" font-weight="600" fill="var(--diag-ink)">Causal DiT · 24 Hz</text>
+              <text x="14" y="64" font-family="var(--diag-font-mono)" font-size="10.8" fill="var(--diag-ink-muted)">4-step rectified flow · KV ring = 16 frames</text>
+              <circle cx="382" cy="43" r="9.5" fill="var(--diag-accent-green)" fill-opacity="0.16" stroke="var(--diag-accent-green)" stroke-width="1.1" />
+              <path d="M 378 43 l 3 3 5.2 -6" fill="none" stroke="var(--diag-accent-green)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Lower lane: Async Spatial Anchor Bank -->
+            <g transform="translate(326, 174)">
+              <rect width="412" height="86" rx="9" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+              <rect x="14" y="14" width="174" height="24" rx="4" fill="var(--diag-pill-cyan)" />
+              <text x="24" y="30" font-family="var(--diag-font-mono)" font-size="11" font-weight="600" fill="var(--diag-accent-cyan)">Spatial Anchor Bank</text>
+              <text x="14" y="64" font-family="var(--diag-font-mono)" font-size="10.8" fill="var(--diag-ink-muted)">Frustum overlap top-k=6 · async refresh 2 Hz</text>
+              <circle cx="382" cy="43" r="9.5" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.3" stroke-dasharray="3.2 2.8" />
+            </g>
+
+            <!-- Cross-lane anchor injection arrow -->
+            <line x1="532" y1="174" x2="532" y2="154" stroke="var(--diag-accent-cyan)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#obs-chev-cyan)" />
+
+            <!-- Right Column: Real-Time Frame Sink -->
+            <rect x="834" y="84" width="218" height="168" rx="10" fill="var(--diag-surface-2)" stroke="var(--diag-border)" stroke-width="1" />
+            <rect x="850" y="100" width="132" height="24" rx="4" fill="var(--diag-pill-green)" />
+            <text x="860" y="116" font-family="var(--diag-font-mono)" font-size="11" font-weight="600" fill="var(--diag-accent-green)">720p Stream</text>
+            <circle cx="1024" cy="112" r="11" fill="var(--diag-step-bg)" />
+            <text x="1024" y="116" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="11" fill="var(--diag-ink)">3</text>
+            <text x="850" y="158" font-family="var(--diag-font-sans)" font-size="16" font-weight="600" fill="var(--diag-ink)">HUD + Policy</text>
+            <text x="850" y="184" font-family="var(--diag-font-mono)" font-size="10.8" fill="var(--diag-ink-muted)">41.2 ms chunk latency</text>
+            <text x="850" y="202" font-family="var(--diag-font-mono)" font-size="10.8" fill="var(--diag-ink-muted)">0.914 revisit SSIM</text>
+
+            <!-- Horizontal-Tangent Cubic S-Curve Connectors -->
+            <path d="M 230,168 C 268,168 272,109 322,109" fill="none" stroke="var(--diag-ink-muted)" stroke-width="1.45" marker-end="url(#obs-chev-muted)" />
+            <path d="M 230,168 C 268,168 272,217 322,217" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.45" stroke-dasharray="4 4" marker-end="url(#obs-chev-cyan)" />
+            <path d="M 738,109 C 786,109 790,168 830,168" fill="none" stroke="var(--diag-accent-green)" stroke-width="1.55" marker-end="url(#obs-chev-green)" />
+            <path d="M 738,217 C 786,217 790,168 830,168" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#obs-chev-cyan)" />
+
+            <!-- Bottom Status Legend -->
+            <g transform="translate(306, 314)">
+              <circle cx="8" cy="0" r="6.5" fill="var(--diag-accent-green)" fill-opacity="0.16" stroke="var(--diag-accent-green)" stroke-width="1.1" />
+              <text x="22" y="4" font-family="var(--diag-font-mono)" font-size="10.5" fill="var(--diag-ink-muted)">Sync 24 Hz frame path</text>
+              <circle cx="218" cy="0" r="6.5" fill="none" stroke="var(--diag-accent-cyan)" stroke-width="1.2" stroke-dasharray="3 2.5" />
+              <text x="232" y="4" font-family="var(--diag-font-mono)" font-size="10.5" fill="var(--diag-ink-muted)">Async 2 Hz keyframe memory</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        <span class="fig-tag">FIGURE 2</span>
+        <strong>Dual-rate streaming world-model architecture.</strong>
+        Rendered directly on the host surface using locked <code>obsidian-systems-dark</code> <code>--diag-*</code> tokens and cleared <code>[data-diag-backdrop]</code>.
+      </figcaption>
+    </figure>
+
+    <!-- Compact Quantitative Benchmark -->
+    <section id="eval">
+      <h2>2.1× lower revisit drift at half the latency of dense video attention</h2>
+      <p>
+        We benchmark 120-second loop-closure rollouts against sliding-window and dense KV-cache baselines on held-out indoor and street environments.
+      </p>
+    </section>
+
+    <div class="bench-panel breakout-wide" data-benchmark>
+      <div class="bench-toolbar">
+        <div class="bench-title-group">
+          <div class="bench-title">120-Second Loop-Closure World Benchmark (Template Sample Data)</div>
+          <div class="bench-subtitle">Revisit SSIM (×100) ± 95% CI vs. Action-Chunk Latency (ms)</div>
+        </div>
+        <div class="bench-controls">
+          <div class="segmented-control" role="tablist" aria-label="Switch view">
+            <button type="button" role="tab" aria-selected="true" data-view-btn="table">Table</button>
+            <button type="button" role="tab" aria-selected="false" data-view-btn="pareto">Pareto</button>
+            <button type="button" role="tab" aria-selected="false" data-view-btn="bars">Bars</button>
+          </div>
+        </div>
+      </div>
+      <div class="bench-view" data-bench-view="table"></div>
+      <div class="bench-view" data-bench-view="pareto" hidden></div>
+      <div class="bench-view" data-bench-view="bars" hidden></div>
+      <script type="application/json">
+        {
+          "primaryMetric": "ssim",
+          "paretoX": "latencyMs",
+          "paretoXLabel": "Action-Chunk Latency (ms, lower is better)",
+          "paretoYLabel": "Revisit SSIM (×100)",
+          "paretoXLowerBetter": true,
+          "columns": [
+            { "key": "model", "label": "World Model", "numeric": false },
+            { "key": "ssim", "label": "Revisit SSIM", "numeric": true, "ciKey": "ci" },
+            { "key": "fps", "label": "Speed", "numeric": true, "unit": " Hz" },
+            { "key": "latencyMs", "label": "Latency", "numeric": true, "unit": " ms", "lowerBetter": true }
+          ],
+          "rows": [
+            { "model": "Horizon-24 Spatial Cache", "short": "Horizon-24 (Ours)", "ours": true, "ssim": 91.4, "ci": 0.7, "fps": 24.0, "latencyMs": 41.2 },
+            { "model": "Dense Full-Context DiT", "short": "Dense Full-Ctx", "ours": false, "ssim": 90.8, "ci": 0.8, "fps": 11.4, "latencyMs": 87.6 },
+            { "model": "Sliding-Window Causal-16", "short": "Sliding-16", "ours": false, "ssim": 68.4, "ci": 1.9, "fps": 26.2, "latencyMs": 38.1 },
+            { "model": "2D Latent Autoregressive", "short": "2D-AR Base", "ours": false, "ssim": 61.2, "ci": 2.3, "fps": 29.0, "latencyMs": 34.4 }
+          ]
+        }
+      </script>
+    </div>
+
+    <!-- Citation -->
+    <section id="citation">
+      <h2>Citation</h2>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>BibTeX</span>
+          <button type="button" class="copy-btn" data-copy-target="#bibtex-cinema">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex-cinema">@article{horizon24_2026,
+  title   = {Horizon-24: Persistent Spatial Memory for Real-Time World Simulation},
+  author  = {Embodied World Models Team},
+  year    = {2026},
+  note    = {Cinema Showcase Template (top-tier-project-page)}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Archetype A2 · Obsidian Systems Dark (<code>top-tier-project-page</code> v1.0)</span>
+      <span>Self-hosted video ready · Zero YouTube hero iframes · Zero CDN lock-in</span>
+    </div>
+  </footer>
+
+  <script src="./assets/project-page-components.js"></script>
+  <script>
+    /* Procedural 3D-Projected Viewfinder HUD World-Model Canvas (offline cinematic fallback) */
+    (() => {
+      const canvas = document.getElementById('cinema-sim-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const clockEl = document.getElementById('hud-clock');
+      const pauseBtn = document.getElementById('hud-pause-btn');
+      let camMode = 'orbit';
+      let paused = false;
+      let t = 6.2;
+
+      function project(x, y, z, w, h) {
+        const fov = Math.min(w, h) * 0.92;
+        const depth = Math.max(1.2, z + 5.5);
+        const cx = w < 640 ? w * 0.50 : w * 0.58;
+        const cy = w < 640 ? h * 0.21 : h * 0.44;
+        return {
+          x: cx + (x * fov) / depth,
+          y: cy + (y * fov) / depth,
+          s: fov / depth
+        };
+      }
+
+      function render() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = Math.max(320, Math.round(rect.width));
+        const h = Math.max(300, Math.round(rect.height));
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Deep tinted obsidian studio atmosphere
+        const grad = ctx.createRadialGradient(w * 0.62, h * 0.38, 20, w * 0.55, h * 0.45, w * 0.8);
+        grad.addColorStop(0, '#18241C');
+        grad.addColorStop(0.55, '#101411');
+        grad.addColorStop(1, '#090B09');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const yaw = camMode === 'orbit' ? Math.sin(t * 0.45) * 0.42 : (camMode === 'action' ? 0.28 : -0.18);
+        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+        const rot = (x, y, z) => ({ x: x * cosY - z * sinY, y, z: x * sinY + z * cosY });
+
+        // Floor perspective lattice
+        ctx.strokeStyle = camMode === 'depth' ? 'rgba(64, 198, 237, 0.28)' : 'rgba(127, 238, 100, 0.16)';
+        ctx.lineWidth = 1;
+        const gridN = 10;
+        const scrollZ = (t * 0.65) % 1;
+        for (let i = -gridN; i <= gridN; i++) {
+          const p1 = rot(i * 0.75, 1.45, -1.5);
+          const p2 = rot(i * 0.75, 1.45, 14);
+          const a = project(p1.x, p1.y, p1.z, w, h);
+          const b = project(p2.x, p2.y, p2.z, w, h);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+        for (let j = 0; j < 14; j++) {
+          const z = j * 1.0 - scrollZ;
+          const p1 = rot(-gridN * 0.75, 1.45, z);
+          const p2 = rot(gridN * 0.75, 1.45, z);
+          const a = project(p1.x, p1.y, p1.z, w, h);
+          const b = project(p2.x, p2.y, p2.z, w, h);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+
+        // Spatial Keyframe Anchors (3D wireframes in scene)
+        const boxes = [
+          { x: -1.9, y: 0.45, z: 3.4, r: 0.55, c: '#40C6ED', tag: 'ANCHOR #04' },
+          { x: 1.85, y: 0.25, z: 4.8, r: 0.72, c: '#7FEE64', tag: 'ANCHOR #14' },
+          { x: 0.1,  y: 0.65, z: 7.2, r: 0.50, c: '#A8ABA6', tag: 'ANCHOR #19' }
+        ];
+        for (const bx of boxes) {
+          const rPos = rot(bx.x, bx.y, bx.z);
+          const c2d = project(rPos.x, rPos.y, rPos.z, w, h);
+          const sz = bx.r * c2d.s * 0.78;
+          ctx.strokeStyle = bx.c;
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(c2d.x - sz, c2d.y - sz * 0.75, sz * 2, sz * 1.5);
+          ctx.fillStyle = bx.c + '18';
+          ctx.fillRect(c2d.x - sz, c2d.y - sz * 0.75, sz * 2, sz * 1.5);
+          ctx.font = '600 10.5px "Cascadia Code", Consolas, monospace';
+          ctx.fillStyle = bx.c;
+          ctx.fillText(bx.tag, c2d.x - sz, c2d.y - sz * 0.75 - 6);
+        }
+
+        // Ego-action glowing lime trajectory ribbon
+        ctx.beginPath();
+        ctx.strokeStyle = '#7FEE64';
+        ctx.lineWidth = 2.6;
+        for (let k = 0; k <= 44; k++) {
+          const u = k / 44;
+          const wx = Math.sin(u * 4.2 + t * 0.6) * (camMode === 'action' ? 1.55 : 0.95);
+          const wy = 1.32 - u * 0.42;
+          const wz = 0.5 + u * 9.5;
+          const rp = rot(wx, wy, wz);
+          const pt = project(rp.x, rp.y, rp.z, w, h);
+          if (k === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        // Secondary counterfactual cyan trajectory
+        ctx.beginPath();
+        ctx.strokeStyle = '#40C6ED';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 5]);
+        for (let k = 0; k <= 36; k++) {
+          const u = k / 36;
+          const wx = -Math.sin(u * 3.4 + t * 0.4) * 1.2 + 0.4;
+          const wy = 1.34 - u * 0.26;
+          const wz = 0.8 + u * 8.4;
+          const rp = rot(wx, wy, wz);
+          const pt = project(rp.x, rp.y, rp.z, w, h);
+          if (k === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (clockEl) {
+          const sec = (t % 120).toFixed(2).padStart(5, '0');
+          clockEl.textContent = `T+00:${sec} · CHUNK 41.2 ms · MODE ${camMode.toUpperCase()}`;
+        }
+      }
+
+      document.querySelectorAll('[data-cam-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          camMode = btn.getAttribute('data-cam-mode');
+          document.querySelectorAll('[data-cam-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          render();
+        });
+      });
+
+      pauseBtn?.addEventListener('click', () => {
+        paused = !paused;
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+      });
+
+      new ResizeObserver(render).observe(canvas.parentElement);
+      render();
+
+      let rafId = null;
+      const loop = () => {
+        if (!paused) { t += 0.018; render(); }
+        rafId = requestAnimationFrame(loop);
+      };
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        rafId = requestAnimationFrame(loop);
+      }
+      window.addEventListener('pagehide', () => { if (rafId) cancelAnimationFrame(rafId); });
+    })();
+  </script>
+</body>
+</html>

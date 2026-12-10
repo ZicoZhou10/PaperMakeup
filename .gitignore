@@ -1,0 +1,23 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local QA / temporary render outputs (never commit temp captures inside repo)
+qa_out/
+qa_shots/
+audit_out/
+tmp/
+temp/
+*.qa.json
+*.log
+
+# Node & environment files (PaperMakeup is zero-dependency)
+node_modules/
+.env
+.env.*
+!.env.example

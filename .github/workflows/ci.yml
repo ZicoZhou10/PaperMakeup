@@ -1,0 +1,108 @@
+name: PaperMakeup 3-OS Zero-Dep QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    name: QA (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify pre-publish hygiene, manifests & 54-token contract
+        shell: bash
+        run: node tests/pre_publish_audit.mjs
+
+      - name: Run 20-gate Chrome CDP QA on all 4 starter templates
+        shell: bash
+        run: |
+          OUT="$RUNNER_TEMP/papermakeup-templates-qa"
+          mkdir -p "$OUT"
+          for tpl in \
+            skills/top-tier-project-page/templates/editorial-tech-report.html \
+            skills/top-tier-project-page/templates/cinema-visual-showcase.html \
+            skills/top-tier-project-page/templates/interactive-benchmark-console.html \
+            skills/top-tier-project-page/templates/modern-academic-milestone.html
+          do
+            name="$(basename "$tpl" .html)"
+            echo "=== Template QA: $name ==="
+            node skills/top-tier-project-page/scripts/page_qa_gate.mjs \
+              --file "$tpl" \
+              --strict-soft \
+              --out-dir "$OUT/$name"
+          done
+
+      - name: Run 20-gate Chrome CDP QA on GitHub Pages showcase & makeover
+        shell: bash
+        run: |
+          OUT="$RUNNER_TEMP/papermakeup-showcase-qa"
+          mkdir -p "$OUT"
+          for page in \
+            showcase/index.html \
+            showcase/audit-2026.html \
+            showcase/makeover/after-papermakeup.html
+          do
+            tag="$(echo "$page" | tr '/.' '__')"
+            echo "=== Showcase QA: $page ==="
+            node skills/top-tier-project-page/scripts/page_qa_gate.mjs \
+              --file "$page" \
+              --strict-soft \
+              --out-dir "$OUT/$tag"
+          done
+          node skills/top-tier-project-page/scripts/page_qa_gate.mjs \
+            --file showcase/index.html \
+            --strict-soft \
+            --og-out "$OUT/og-smoke.png" \
+            --out-dir "$OUT/og_check"
+
+      - name: Run strict-offline Chrome CDP diagram renderer (Tier S & Tier L)
+        shell: bash
+        run: |
+          OUT="$RUNNER_TEMP/papermakeup-diagrams-qa"
+          mkdir -p "$OUT"
+          for diag in \
+            skills/top-tier-diagram/templates/minimal_paradigm_matrix.html \
+            skills/top-tier-diagram/templates/minimal_editorial_loop.html \
+            skills/top-tier-diagram/templates/minimal_geometric_envelope.html \
+            skills/top-tier-diagram/templates/academic_crisp_zoom.html \
+            skills/top-tier-diagram/templates/editorial_parchment_pipeline.html \
+            skills/top-tier-diagram/templates/obsidian_systems_dark.html \
+            skills/top-tier-diagram/templates/precision_circuit_bus.html
+          do
+            name="$(basename "$diag" .html)"
+            echo "=== Diagram QA: $name ==="
+            node skills/top-tier-diagram/scripts/render_diagram.mjs \
+              --input "$diag" \
+              --out-dir "$OUT/$name" \
+              --scale 2 --svg --transparent --strict-offline
+          done
+
+      - name: Upload QA screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-failure-artifacts-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/papermakeup-templates-qa
+            ${{ runner.temp }}/papermakeup-showcase-qa
+            ${{ runner.temp }}/papermakeup-diagrams-qa
+          retention-days: 7

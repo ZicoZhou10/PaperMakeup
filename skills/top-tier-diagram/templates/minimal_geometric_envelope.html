@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Template: Minimalist S3 Obsidian Geometric Envelope</title>
+  <style>
+    :root {
+      /* Standardized Web-Embedding Diagram Tokens — Obsidian Systems Dark (polarity: dark) */
+      --diag-bg: #10120F;
+      --diag-surface: #151A15;
+      --diag-surface-2: #1A1C19;
+      --diag-surface-3: #252B25;
+      --diag-pill-green: #263727;
+      --diag-pill-cyan: #182529;
+      --diag-step-bg: #2A3029;
+      --diag-border: #3B4539;
+      --diag-border-subtle: #2C342B;
+      --diag-ink: #E3E5E1;
+      --diag-ink-muted: #A8ABA6;
+      --diag-ink-faint: #787D76;
+      --diag-accent-green: #7FEE64;
+      --diag-accent-cyan: #40C6ED;
+      --diag-accent-violet: #C29BFC;
+      --diag-accent-amber: #F5A623;
+      --diag-font-sans: "Helvetica Neue", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --diag-font-display: "SF Pro Display", "Helvetica Neue", "DIN Next LT Pro", "Liberation Sans", "Noto Sans", "Ubuntu", "PingFang SC", "Noto Sans SC", sans-serif;
+      --diag-font-mono: "Cascadia Code", "Cascadia Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--diag-bg);
+      font-family: var(--diag-font-mono);
+      color: var(--diag-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 864px;
+      background: var(--diag-bg);
+      padding: 12px;
+    }
+    .svg-stage { display: block; width: 100%; height: auto; }
+    .kicker { font-family: var(--diag-font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; fill: #5E665B; }
+    .thesis { font-family: var(--diag-font-mono); font-size: 15.5px; font-weight: 400; fill: var(--diag-ink); }
+    .tier-title { font-family: var(--diag-font-mono); font-size: 15px; font-weight: 500; fill: var(--diag-ink); }
+    .tier-sub { font-family: var(--diag-font-mono); font-size: 12.5px; font-weight: 400; fill: #8D918A; }
+    .tier-pill { font-family: var(--diag-font-mono); font-size: 11px; font-weight: 400; fill: #8D918A; }
+  </style>
+</head>
+<body>
+  <!-- Tier S Minimalist S3 Scaffold: Concentric Envelope + Exact 45° Corner-Arc Tangent Leaders + Dot Knockout Rings + Balanced Margins (<2% H-asymmetry) -->
+  <div class="canvas" data-diagram-root data-theme="obsidian-systems-dark" data-theme-polarity="dark">
+    <svg class="svg-stage" viewBox="0 0 840 468" xmlns="http://www.w3.org/2000/svg">
+      <!-- [data-diag-backdrop] preserves dark canvas in standalone .svg and auto-clears under --transparent -->
+      <rect x="0" y="0" width="840" height="468" rx="10" fill="var(--diag-bg)" data-diag-backdrop />
+
+      <!-- Quiet Mono Kicker + Single-Sentence Thesis -->
+      <text x="44" y="46" class="kicker">BASE · ELASTIC · BOUND</text>
+      <text x="44" y="74" class="thesis">Core capacity is guaranteed. Demand expands cleanly up to the hard ceiling.</text>
+
+      <!-- Concentric 100px / 200px / 300px Envelopes (Single Luminous Hue #7FEE64 across 3 Material States) -->
+      <!-- Outer Ceiling: dotted hairline, zero fill -->
+      <rect x="64" y="128" width="300" height="300" rx="8" fill="none" stroke="#5F665C" stroke-width="1" stroke-dasharray="2 4" />
+      <!-- Middle Elastic Envelope: 0.5px pixel-snapped stroke centerline (64.5..263.5, 228.5..427.5) + 7% tint wash -->
+      <rect x="64.5" y="228.5" width="199" height="199" rx="8" fill="var(--diag-accent-green)" fill-opacity="0.07" stroke="var(--diag-accent-green)" stroke-opacity="0.48" stroke-width="1" />
+      <!-- Inner Guaranteed Core: solid luminous fill, zero border -->
+      <rect x="64" y="328" width="100" height="100" rx="8" fill="var(--diag-accent-green)" />
+
+      <!-- 45-Degree Expansion Vector (1.25px + open right-angle tip) -->
+      <path d="M 180,312 L 242,250" stroke="var(--diag-accent-green)" stroke-width="1.25" stroke-linecap="round" />
+      <path d="M 233,250 L 242,250 L 242,259" fill="none" stroke="var(--diag-accent-green)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Tier 1 Leader: Exact 45° Corner-Arc Tangency (364 - 2.3431 = 361.66, 128 + 2.3431 = 130.34) + 1.5px Knockout Ring -->
+      <path d="M 361.66,130.34 H 440" stroke="#2F362D" stroke-width="1" />
+      <circle cx="361.66" cy="130.34" r="3" fill="#5F665C" stroke="#10120F" stroke-width="1.5" />
+      <text x="456" y="135.34" class="tier-title">Ceiling</text>
+      <rect x="538.5" y="120.34" width="84" height="20" rx="10" fill="none" stroke="#2F362D" stroke-width="1" />
+      <text x="580.5" y="134.34" text-anchor="middle" class="tier-pill">optional</text>
+      <text x="456" y="168.34" class="tier-sub">Hard safety boundary on peak footprint</text>
+      <text x="456" y="188.34" class="tier-sub">(never exceeded under burst load).</text>
+
+      <!-- Tier 2 Leader: Exact Half-Pixel 45° Tangency (263.5 - 2.3431 = 261.16, 228.5 + 2.3431 = 230.84) + 1.5px Knockout Ring -->
+      <path d="M 261.16,230.84 H 440" stroke="#2F362D" stroke-width="1" />
+      <circle cx="261.16" cy="230.84" r="3" fill="var(--diag-accent-green)" stroke="#10120F" stroke-width="1.5" />
+      <text x="456" y="235.84" class="tier-title">Elastic Span</text>
+      <text x="456" y="268.84" class="tier-sub">Expands dynamically past base reserve.</text>
+      <text x="456" y="288.84" class="tier-sub">Metered strictly on active utilization.</text>
+
+      <!-- Tier 3 Leader: Exact 45° Tangency (164 - 2.3431 = 161.66, 328 + 2.3431 = 330.34) + 1.5px Knockout Ring -->
+      <path d="M 161.66,330.34 H 440" stroke="#2F362D" stroke-width="1" />
+      <circle cx="161.66" cy="330.34" r="3" fill="var(--diag-accent-green)" stroke="#10120F" stroke-width="1.5" />
+      <text x="456" y="335.34" class="tier-title">Base Reserve</text>
+      <rect x="582.5" y="320.34" width="214" height="20" rx="10" fill="none" stroke="#2F362D" stroke-width="1" />
+      <text x="689.5" y="334.34" text-anchor="middle" class="tier-pill">default 1.0x · always warm</text>
+      <text x="456" y="368.34" class="tier-sub">Dedicated floor with zero cold-start.</text>
+    </svg>
+  </div>
+</body>
+</html>

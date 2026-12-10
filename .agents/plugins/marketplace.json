@@ -1,0 +1,20 @@
+{
+  "name": "paper-makeup",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Agent-agnostic marketplace manifest for PaperMakeup (top-tier-project-page + top-tier-diagram v2).",
+  "repository": "https://github.com/ZicoZhou10/PaperMakeup",
+  "plugins": [
+    {
+      "name": "paper-makeup",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": "Frontier-lab AI project pages + deterministic HTML/SVG/MathML figures with 54 locked --diag-* CSS tokens and zero-dependency Chrome CDP QA.",
+      "source": "./",
+      "skills": [
+        "./skills/top-tier-project-page",
+        "./skills/top-tier-diagram"
+      ]
+    }
+  ]
+}

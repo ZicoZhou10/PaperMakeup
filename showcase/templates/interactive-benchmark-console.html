@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" data-theme="precision-circuit" data-default-theme="precision-circuit" data-alt-theme="obsidian-systems-dark" data-theme-polarity="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VeriBench-Sys 2.4 — Interactive Benchmark Console Template</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FAFAFA' stroke='%23C9C9C9'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230155BF'/%3E%3C/svg%3E" />
+  <meta name="description" content="Archetype A3 starter template: Precision Signal Circuit Swiss-terminal header, instant above-the-fold TABLE/PARETO/BARS leaderboard, sticky Spec Card, collapsible trace inspector, and --diag-* circuit SVG." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VeriBench-Sys 2.4 — Deterministic Execution &amp; Repair Benchmark" />
+  <meta property="og:description" content="Containerized systems-agent benchmark with sortable Pass@1 leaderboard, Pareto frontier, sticky Suite Spec Card, and collapsible execution traces." />
+  <meta property="og:image" content="../media/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VeriBench-Sys 2.4 — Deterministic Execution &amp; Repair Benchmark" />
+  <meta name="twitter:description" content="Interactive benchmark console starter template built with PaperMakeup." />
+  <meta name="twitter:image" content="../media/og-card.png" />
+  <link rel="stylesheet" href="./assets/project-page-core.css" />
+  <style>
+    /* Archetype A3 Swiss-Terminal Console Refinements (Terminal-Bench 4.1 / MIT VISTA / Mistral Large 4) */
+    .console-hero {
+      max-width: var(--page-max);
+      margin-inline: auto;
+      padding: clamp(22px, 3vw, 38px) clamp(16px, 3vw, 36px) 16px;
+    }
+
+    .console-header-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--page-border-strong);
+    }
+
+    .console-hero h1 {
+      font-size: var(--text-h1-console);
+      line-height: 1.05;
+      letter-spacing: -0.032em;
+      font-weight: 600;
+      margin-top: 0.45rem;
+      max-width: 24ch;
+    }
+
+    .console-sub {
+      margin: 0.55rem 0 0;
+      max-width: 60ch;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--page-ink-muted);
+    }
+
+    /* Above-the-fold 2-column Console Grid: Live Leaderboard + Sticky Spec Card */
+    .console-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 296px;
+      gap: 1.25rem;
+      align-items: start;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 1060px) {
+      .console-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .console-workspace .bench-panel {
+      margin: 0;
+    }
+
+    /* Sticky Model / Benchmark Spec Card (Mistral Large 4 style) */
+    .spec-card {
+      position: sticky;
+      top: calc(var(--topbar-height) + 18px);
+      border: 1px solid var(--page-border-strong);
+      border-radius: var(--radius-md);
+      background: var(--page-surface);
+      overflow: hidden;
+    }
+
+    .spec-card-head {
+      padding: 0.78rem 1rem;
+      border-bottom: 1px solid var(--page-border);
+      background: var(--page-surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--page-ink);
+    }
+
+    .spec-status-pill {
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background: var(--diag-accent-bf16-soft);
+      color: var(--diag-accent-bf16);
+      font-size: 0.68rem;
+    }
+
+    .spec-rows {
+      margin: 0;
+      padding: 0.35rem 1rem;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--page-border);
+      font-size: 0.82rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-row dt {
+      color: var(--page-ink-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--page-ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-cli {
+      padding: 0.75rem 1rem 0.9rem;
+      border-top: 1px solid var(--page-border);
+      background: var(--page-surface-alt);
+    }
+
+    .spec-cli-cmd {
+      display: block;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--page-border-strong);
+      background: var(--page-surface);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      line-height: 1.45;
+      color: var(--page-ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 0.55rem;
+    }
+
+    /* Compact Precision Channel Swatch Bar */
+    .channel-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1rem 0 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--page-ink-muted);
+    }
+
+    .channel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 3px 9px;
+      border: 1px solid var(--page-border);
+      border-radius: var(--radius-xs);
+      background: var(--page-surface);
+    }
+
+    .channel-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Swiss Topbar (56px, <= 6 links) -->
+  <header class="site-topbar">
+    <div class="site-topbar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>VERIBENCH // CONSOLE A3</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Primary sections">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#traces">Traces</a>
+        <a href="#protocol" class="hide-mobile">Protocol</a>
+        <a href="#methodology" class="hide-mobile">Method</a>
+        <a href="#citation">Cite</a>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle dark theme">☾ Obsidian</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Instant Above-the-Fold Interactive Benchmark Console + Sticky Spec Card -->
+  <section id="top" class="console-hero" aria-label="Benchmark console hero">
+    <div class="console-header-strip">
+      <div>
+        <div class="eyebrow">
+          <span>EVALUATION SUITE v2.4</span>
+          <span aria-hidden="true">·</span>
+          <span>128 VERIFIED SANDBOX TASKS</span>
+          <span aria-hidden="true">·</span>
+          <span>TEMPLATE PLACEHOLDER DATA</span>
+        </div>
+        <h1>Deterministic Execution &amp; Repair Benchmark for Systems Agents</h1>
+        <p class="console-sub">
+          Containerized end-to-end tasks measuring kernel patching, distributed deadlock triage, and reproducible build repair under strict time and token budgets.
+        </p>
+      </div>
+      <div class="action-bar" style="margin-top:0;">
+        <a class="action-btn action-btn--primary" href="#traces">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4h11M2.5 8h7M2.5 12h9"/></svg>
+          <span>Inspect Traces</span>
+        </a>
+        <a class="action-btn" href="#protocol">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M5.5 8h5M8 5.5v5"/></svg>
+          <span>Harness Spec</span>
+        </a>
+        <a class="action-btn" href="#citation">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg>
+          <span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Live Interactive TABLE / PARETO / BARS Leaderboard + Sticky Spec Card -->
+    <div id="leaderboard" class="console-workspace">
+      <div class="bench-panel" data-benchmark>
+        <div class="bench-toolbar">
+          <div class="bench-title-group">
+            <div class="bench-title">Verified Pass@1 Leaderboard (128 Isolated Linux Tasks)</div>
+            <div class="bench-subtitle">Click headers to sort · Toggle TABLE / PARETO / BARS · 95% Wilson CI across 3 seeds</div>
+          </div>
+          <div class="bench-controls">
+            <div class="segmented-control" role="tablist" aria-label="Filter agent track">
+              <button type="button" role="tab" aria-selected="true" data-cat-btn="all">All</button>
+              <button type="button" role="tab" aria-selected="false" data-cat-btn="open">Open Weights</button>
+              <button type="button" role="tab" aria-selected="false" data-cat-btn="api">API Frontier</button>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="Switch visualization view">
+              <button type="button" role="tab" aria-selected="true" data-view-btn="table">Table</button>
+              <button type="button" role="tab" aria-selected="false" data-view-btn="pareto">Pareto</button>
+              <button type="button" role="tab" aria-selected="false" data-view-btn="bars">Bars</button>
+            </div>
+          </div>
+        </div>
+        <div class="bench-view" data-bench-view="table"></div>
+        <div class="bench-view" data-bench-view="pareto" hidden></div>
+        <div class="bench-view" data-bench-view="bars" hidden></div>
+        <script type="application/json">
+          {
+            "primaryMetric": "pass1",
+            "paretoX": "costUsd",
+            "paretoXLabel": "Median Cost per Task (USD, lower is better)",
+            "paretoYLabel": "Verified Pass@1 (%)",
+            "paretoXLowerBetter": true,
+            "columns": [
+              { "key": "model", "label": "Agent + Harness", "numeric": false },
+              { "key": "pass1", "label": "Pass@1", "numeric": true, "ciKey": "ci" },
+              { "key": "repair", "label": "Build Fix", "numeric": true, "unit": "%" },
+              { "key": "triage", "label": "Deadlock", "numeric": true, "unit": "%" },
+              { "key": "costUsd", "label": "Med. Cost", "numeric": true, "unit": " $", "decimals": 2, "lowerBetter": true },
+              { "key": "turns", "label": "Med. Turns", "numeric": true, "decimals": 0, "lowerBetter": true }
+            ],
+            "rows": [
+              { "model": "VeriAgent-32B + SpecLoop", "short": "VeriAgent (Ours)", "category": "open", "ours": true, "pass1": 67.2, "ci": 2.4, "repair": 74.5, "triage": 59.8, "costUsd": 0.42, "turns": 14 },
+              { "model": "Frontier-API-X (High)", "short": "Frontier-X", "category": "api", "ours": false, "pass1": 65.6, "ci": 2.6, "repair": 72.0, "triage": 58.1, "costUsd": 1.85, "turns": 19 },
+              { "model": "Frontier-API-Y (Balanced)", "short": "Frontier-Y", "category": "api", "ours": false, "pass1": 61.7, "ci": 2.8, "repair": 68.4, "triage": 53.9, "costUsd": 0.94, "turns": 16 },
+              { "model": "OpenCoder-70B ReAct", "short": "OpenCoder-70B", "category": "open", "ours": false, "pass1": 54.1, "ci": 3.0, "repair": 61.2, "triage": 46.8, "costUsd": 0.58, "turns": 22 },
+              { "model": "Base-32B Single-Shot", "short": "Base-32B", "category": "open", "ours": false, "pass1": 41.4, "ci": 3.1, "repair": 48.0, "triage": 33.6, "costUsd": 0.19, "turns": 8 }
+            ]
+          }
+        </script>
+      </div>
+
+      <!-- Sticky Suite / Model Spec Card -->
+      <aside class="spec-card" aria-label="Benchmark specification card">
+        <div class="spec-card-head">
+          <span>Suite Spec Card</span>
+          <span class="spec-status-pill">VERIFIED</span>
+        </div>
+        <dl class="spec-rows">
+          <div class="spec-row"><dt>Release</dt><dd>v2.4.0 (Dec 2026)</dd></div>
+          <div class="spec-row"><dt>Tasks</dt><dd>128 (4 domains)</dd></div>
+          <div class="spec-row"><dt>Sandbox</dt><dd>Rootless OCI · No Net</dd></div>
+          <div class="spec-row"><dt>Timeout</dt><dd>600 s / task</dd></div>
+          <div class="spec-row"><dt>Verifier</dt><dd>Hidden pytest + diff</dd></div>
+          <div class="spec-row"><dt>Seeds</dt><dd>3 deterministic runs</dd></div>
+          <div class="spec-row"><dt>License</dt><dd>Apache-2.0</dd></div>
+        </dl>
+        <div class="spec-cli">
+          <code class="spec-cli-cmd" id="harness-cli-cmd">veribench run --suite v2.4 --agent spec-loop --seeds 3</code>
+          <button type="button" class="copy-btn" style="width:100%; justify-content:center;" data-copy-target="#harness-cli-cmd">Copy Runner CLI</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Main Narrative Shell: 700px Prose Column + 1140px Breakouts -->
+  <main class="page-shell" style="padding-top:2rem;">
+    <!-- Collapsible Execution Trace Inspector -->
+    <section id="traces" data-drawer-group>
+      <h2 style="margin-top:0;">Inspect full container trajectories, patches, and failure modes</h2>
+      <p>
+        Summary pass rates obscure why systems agents fail under strict sandbox isolation. Expand individual execution traces below to inspect exact shell commands, compiler diagnostics, and hidden verifier outcomes.
+      </p>
+      <div class="drawer-controls">
+        <button type="button" class="drawer-ctrl-btn" data-expand-all>Expand all traces</button>
+        <button type="button" class="drawer-ctrl-btn" data-collapse-all>Collapse all</button>
+      </div>
+      <div class="drawer-stack">
+        <details class="trace-drawer" open>
+          <summary>
+            <span class="trace-summary-left">
+              <span class="trace-status trace-status--pass">PASS</span>
+              <span>task/deadlock-042 · Asyncio Lock Inversion in Raft Snapshot Worker</span>
+            </span>
+            <span class="trace-meta">11 turns · $0.34 · 48.2s</span>
+          </summary>
+          <div class="trace-body">
+            <p style="margin-bottom:0.5rem;">Agent reproduced the livelock via deterministic seed replay, isolated mutex acquisition order in <code>snapshot_store.py</code>, and verified 200 consecutive stress runs.</p>
+            <pre><code>$ pytest tests/test_raft_snapshot.py --repeat 200 --timeout 5
+[turn 04] Detected cycle: meta_lock -> chunk_io_lock (worker_a) vs chunk_io_lock -> meta_lock (flusher)
+[turn 08] Applied patch: enforce canonical lock rank (meta_lock &lt; chunk_io_lock)
+[verify ] 200/200 passed in 4.18s · hidden_suite: PASS (exit 0)</code></pre>
+          </div>
+        </details>
+        <details class="trace-drawer">
+          <summary>
+            <span class="trace-summary-left">
+              <span class="trace-status trace-status--pass">PASS</span>
+              <span>task/build-089 · Cross-ABI CMake Linker Failure Under Musl Static Build</span>
+            </span>
+            <span class="trace-meta">9 turns · $0.28 · 31.6s</span>
+          </summary>
+          <div class="trace-body">
+            <p style="margin-bottom:0.5rem;">Identified hidden glibc symbol dependency in vendored compression library and patched static linkage order cleanly.</p>
+            <pre><code>$ ldd build/release/kv_daemon
+  not a dynamic executable (statically linked verified)
+[verify ] binary_size=14.2MB · hidden_smoke_tests: 18/18 PASS</code></pre>
+          </div>
+        </details>
+        <details class="trace-drawer">
+          <summary>
+            <span class="trace-summary-left">
+              <span class="trace-status trace-status--fail">FAIL</span>
+              <span>task/kernel-117 · Non-Deterministic NUMA Ring Buffer Race (Timeout)</span>
+            </span>
+            <span class="trace-meta">28 turns · $1.12 · 600s</span>
+          </summary>
+          <div class="trace-body">
+            <p style="margin-bottom:0.5rem;">Agent patched memory fence on producer path but missed acquire barrier on consumer head pointer under 32-thread contention; hidden stress harness failed 3/50 runs.</p>
+            <pre><code>[turn 27] Local 4-thread unit test passed (false positive)
+[verify ] Hidden 32-thread TSAN stress run: 3/50 data races detected -> FAIL</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Precision Signal Circuit Embedded SVG Diagram (Locked v1.0 Tokens) -->
+    <section id="protocol">
+      <h2>Zero-network trust boundary isolates untrusted agent patches from grading</h2>
+      <p>
+        Every evaluation episode enforces a strict one-way protocol between the untrusted agent container and the read-only hidden verifier. Color-plus-dasharray redundant signal buses ensure colorblind-safe clarity across both light and dark modes.
+      </p>
+      <div class="channel-legend" aria-label="Signal channel color encoding">
+        <span class="channel-chip"><span class="channel-swatch" style="background:var(--diag-accent-bf16);"></span>Control / Prompt (Solid)</span>
+        <span class="channel-chip"><span class="channel-swatch" style="background:var(--diag-accent-nvfp4);"></span>Patch Diff Stream (Dotted)</span>
+        <span class="channel-chip"><span class="channel-swatch" style="background:var(--diag-accent-fp32);"></span>Hidden Test Spec (Dashed)</span>
+        <span class="channel-chip"><span class="channel-swatch" style="background:var(--diag-accent-mxfp8);"></span>Audit / Fail Signal (Dash-Dot)</span>
+      </div>
+    </section>
+
+    <figure class="figure-stage breakout-wide" data-figure="1">
+      <div class="figure-viewport" data-wide-diagram="true">
+        <button type="button" class="figure-zoom-btn" data-figure-zoom aria-label="Expand Figure 1 full screen">Expand ⤢</button>
+        <div class="figure-artboard">
+          <svg viewBox="0 0 1024 304" width="1024" height="304" data-diagram-root data-theme="precision-circuit" data-theme-polarity="light" role="img" aria-label="Precision signal-bus evaluation harness with trust boundaries and semicircular wire jump" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="pc-bf16" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L7.5,4 L0,7 z" fill="var(--diag-accent-bf16)" /></marker>
+              <marker id="pc-nvfp4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L7.5,4 L0,7 z" fill="var(--diag-accent-nvfp4)" /></marker>
+              <marker id="pc-fp32" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L7.5,4 L0,7 z" fill="var(--diag-accent-fp32)" /></marker>
+              <marker id="pc-mxfp8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L7.5,4 L0,7 z" fill="var(--diag-accent-mxfp8)" /></marker>
+            </defs>
+            <rect x="0" y="0" width="1024" height="304" fill="var(--diag-bg)" data-diag-backdrop />
+
+            <!-- Dashed Trust-Boundary Group Enclosures (labels placed clear of vertical wires at x=436 and x=740) -->
+            <rect x="242" y="34" width="388" height="106" rx="14" fill="var(--diag-trust-untrusted)" fill-opacity="0.35" stroke="var(--diag-border-group)" stroke-width="1" stroke-dasharray="4 3" />
+            <text x="256" y="131" font-family="var(--diag-font-mono)" font-size="9.6" font-weight="600" fill="var(--diag-ink-muted)">UNTRUSTED AGENT SANDBOX (NO NETWORK)</text>
+
+            <rect x="656" y="132" width="340" height="126" rx="14" fill="var(--diag-trust-verified)" fill-opacity="0.42" stroke="var(--diag-border-group)" stroke-width="1" stroke-dasharray="4 3" />
+            <text x="984" y="149" text-anchor="end" font-family="var(--diag-font-mono)" font-size="9.6" font-weight="600" fill="var(--diag-ink-muted)">ISOLATED VERIFIER ENCLAVE (READ-ONLY)</text>
+
+            <!-- 208px Precision Pitch Nodes: x = 44, 252, 460, 668 -->
+            <rect x="44" y="54" width="160" height="58" rx="10" fill="var(--diag-accent-bf16-soft)" stroke="var(--diag-border)" stroke-width="0.9" />
+            <text x="124" y="79" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="13" font-weight="600" fill="var(--diag-ink)">Task Spec</text>
+            <text x="124" y="97" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">OCI Snapshot</text>
+
+            <rect x="252" y="54" width="160" height="58" rx="10" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="0.9" />
+            <text x="332" y="79" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="13" font-weight="600" fill="var(--diag-ink)">Agent Policy</text>
+            <text x="332" y="97" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Bash + Edit Loop</text>
+
+            <rect x="460" y="54" width="160" height="58" rx="10" fill="var(--diag-accent-nvfp4-soft)" stroke="var(--diag-border)" stroke-width="0.9" />
+            <text x="540" y="79" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="13" font-weight="600" fill="var(--diag-ink)">Candidate Patch</text>
+            <text x="540" y="97" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">git diff · SHA-256</text>
+
+            <rect x="460" y="168" width="160" height="58" rx="10" fill="var(--diag-accent-fp32-soft)" stroke="var(--diag-border)" stroke-width="0.9" />
+            <text x="540" y="193" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="13" font-weight="600" fill="var(--diag-ink)">Hidden Suite</text>
+            <text x="540" y="211" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Sealed Stress Tests</text>
+
+            <rect x="668" y="162" width="144" height="40" rx="9" fill="var(--diag-surface)" stroke="var(--diag-border)" stroke-width="0.9" />
+            <text x="740" y="186" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12.5" font-weight="600" fill="var(--diag-ink)">Replay Runner</text>
+
+            <rect x="668" y="208" width="144" height="36" rx="9" fill="var(--diag-accent-mxfp8-soft)" stroke="var(--diag-border)" stroke-width="0.9" />
+            <text x="740" y="230" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="12" font-weight="600" fill="var(--diag-ink)">TSAN / Leak Check</text>
+
+            <rect x="836" y="168" width="148" height="62" rx="10" fill="var(--diag-trust-output)" stroke="var(--diag-accent-bf16)" stroke-width="1" />
+            <text x="910" y="195" text-anchor="middle" font-family="var(--diag-font-sans)" font-size="13" font-weight="700" fill="var(--diag-ink)">Signed Verdict</text>
+            <text x="910" y="213" text-anchor="middle" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Pass@1 + Trace Log</text>
+
+            <!-- Precision Orthogonal Wires + T-Junction Fork Dot + A6,6 Semicircular Hop Bridge -->
+            <line x1="204" y1="83" x2="246" y2="83" stroke="var(--diag-accent-bf16)" stroke-width="1.7" marker-end="url(#pc-bf16)" />
+            <line x1="412" y1="83" x2="454" y2="83" stroke="var(--diag-accent-nvfp4)" stroke-width="1.7" stroke-dasharray="0.5 4.5" stroke-linecap="round" marker-end="url(#pc-nvfp4)" />
+            <circle cx="436" cy="83" r="2.8" fill="var(--diag-accent-nvfp4)" />
+            <!-- Straight horizontal telemetry bus across right -->
+            <line x1="620" y1="83" x2="972" y2="83" stroke="var(--diag-accent-bf16)" stroke-width="1.7" marker-end="url(#pc-bf16)" />
+            <text x="804" y="74" font-family="var(--diag-font-mono)" font-size="10" fill="var(--diag-ink-muted)">telemetry trace stream</text>
+
+            <!-- Dotted patch route jumping over horizontal bus with A6,6 semicircular hop bridge -->
+            <path d="M 436,83 L 436,16 Q 436,8 444,8 L 732,8 Q 740,8 740,16 L 740,77 A 6,6 0 0 1 740,89 L 740,156" fill="none" stroke="var(--diag-accent-nvfp4)" stroke-width="1.7" stroke-dasharray="0.5 4.5" stroke-linecap="round" marker-end="url(#pc-nvfp4)" />
+            <!-- Hidden Suite -> Replay Runner (dashed cobalt) -->
+            <line x1="620" y1="184" x2="662" y2="184" stroke="var(--diag-accent-fp32)" stroke-width="1.7" stroke-dasharray="8 4" marker-end="url(#pc-fp32)" />
+            <!-- Replay -> Audit -> Verdict -->
+            <line x1="812" y1="184" x2="830" y2="184" stroke="var(--diag-accent-bf16)" stroke-width="1.7" marker-end="url(#pc-bf16)" />
+            <line x1="812" y1="224" x2="830" y2="224" stroke="var(--diag-accent-mxfp8)" stroke-width="1.7" stroke-dasharray="12 4 2 4" marker-end="url(#pc-mxfp8)" />
+
+            <!-- Compact Precision Legend -->
+            <g transform="translate(44, 282)">
+              <line x1="0" y1="0" x2="26" y2="0" stroke="var(--diag-accent-bf16)" stroke-width="1.7" /><text x="34" y="4" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Control / Telemetry (solid)</text>
+              <line x1="230" y1="0" x2="256" y2="0" stroke="var(--diag-accent-nvfp4)" stroke-width="1.7" stroke-dasharray="0.5 4.5" stroke-linecap="round" /><text x="264" y="4" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Patch Diff (dotted + A6,6 hop)</text>
+              <line x1="482" y1="0" x2="508" y2="0" stroke="var(--diag-accent-fp32)" stroke-width="1.7" stroke-dasharray="8 4" /><text x="516" y="4" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Sealed Tests (dashed)</text>
+              <line x1="686" y1="0" x2="712" y2="0" stroke="var(--diag-accent-mxfp8)" stroke-width="1.7" stroke-dasharray="12 4 2 4" /><text x="720" y="4" font-family="var(--diag-font-mono)" font-size="10.2" fill="var(--diag-ink-muted)">Sanitizer Audit (dash-dot)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <figcaption class="figure-caption">
+        <span class="fig-tag">FIGURE 1</span>
+        <strong>One-way evaluation trust boundary and deterministic replay circuit.</strong>
+        Uses locked <code>precision-circuit</code> <code>--diag-*</code> tokens, redundant color+dasharray channels, and semicircular <code>A6,6</code> crossing bridges.
+      </figcaption>
+    </figure>
+
+    <!-- Methodology Prose (Locked to 700px Reading Column) -->
+    <section id="methodology">
+      <h2>Scoring methodology, contamination guards, and limitations</h2>
+      <p>
+        All 128 tasks are constructed from post-cutoff systems engineering issues and verified manually so every container builds cleanly from an offline local mirror in under 45 seconds. Agents never receive internet access, and hidden stress tests execute in a freshly mounted read-only enclave after the agent exits.
+      </p>
+      <p>
+        We report 95% Wilson confidence intervals across three random seeds and plot every evaluated checkpoint on the cost-vs-accuracy Pareto frontier so small open-weight agents are evaluated fairly alongside high-cost frontier APIs.
+      </p>
+    </section>
+
+    <!-- Citation -->
+    <section id="citation">
+      <h2>Citation</h2>
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>BibTeX</span>
+          <button type="button" class="copy-btn" data-copy-target="#bibtex-console">Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex-console">@inproceedings{veribench2026sys,
+  title     = {VeriBench-Sys 2.4: Deterministic Execution and Repair for Systems Agents},
+  author    = {Verification &amp; Systems Evaluation Collective},
+  year      = {2026},
+  note      = {Benchmark Console Template (top-tier-project-page)}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Archetype A3 · Precision Signal Circuit (<code>top-tier-project-page</code> v1.0)</span>
+      <span>Zero external chart libraries · Pure inline SVG + Vanilla JS</span>
+    </div>
+  </footer>
+
+  <script src="./assets/project-page-components.js"></script>
+</body>
+</html>
